@@ -32,6 +32,8 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif)
 </style>
 <style>
 .online{margin:36px 0 25px}.online h1{margin-bottom:12px}.online .intro{color:var(--light);max-width:70ch;margin-bottom:20px}.online form{display:flex;gap:10px;flex-wrap:wrap}.online form input{flex:1;min-width:180px;border:1px solid #c7d4cd;border-radius:10px;background:white;padding:14px;font:inherit}.online form button{min-height:52px}.online .links{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0;font-size:.9rem}.online a{color:var(--accent)}.online #ol-status{margin:16px 0;color:var(--light)}.online #ol-results{display:grid;gap:10px}.online .book{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px;background:white;border:1px solid var(--line);border-radius:12px}.online .book img{width:56px;max-height:90px;object-fit:contain;background:#e4eee6}.online .book h2{font:600 1.3rem var(--serif);margin-bottom:5px}.online .book p{font-size:.9rem;color:var(--light);margin:4px 0}.online .book a{display:inline-block;margin:8px 14px 0 0}.online .paging{display:flex;align-items:center;gap:12px;margin:14px 0}.local-wrap{margin:20px 0}.local-wrap>summary{cursor:pointer;padding:15px 18px;background:white;border:1px solid var(--line);border-radius:12px;font-weight:600;color:var(--accent)}.local-wrap[open]>summary{margin-bottom:12px}
+.sources{display:flex;gap:5px;background:#e7eee9;width:fit-content;max-width:100%;padding:4px;border-radius:12px;margin:17px 0 14px}.sources button{padding:10px 16px;color:#365751}.sources button[aria-pressed=true]{color:#fff;background:var(--accent)}.online .intro{max-width:84ch;font-size:.94rem}.online .archive>span{display:grid;place-items:center;background:var(--sea);color:var(--accent);font:bold .76rem/1.2 monospace;min-height:64px;border-radius:8px;align-self:start}.online .book{overflow-wrap:anywhere}.online .book>div{min-width:0}.online .small{margin-top:14px}
+@media(max-width:550px){.sources{width:100%}.sources button{flex:1;padding:10px 4px;font-size:.87rem}.online{margin-top:22px}.online .book{padding:12px;gap:10px}.online form input{min-width:0;width:100%;flex:1 1 150px}.online select:not([hidden]){order:3;width:100%}}
 </style>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" stroke-width="2.4"><rect x="3" y="7" width="6" height="24" rx="1"/><rect x="12" y="3" width="6" height="28" rx="1"/><path d="M3 13h6m3 12h6M21 9l6-2 7 22-6 2zM26 24l6-2"/></svg>AnnaCatalog</div>
 <nav><button class="active" id="all">Catalogo</button><button id="favs"><i data-i="bookmark"></i>Preferiti</button></nav>
@@ -39,12 +41,14 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif)
 <main class="wrap">
 <section class="online" aria-labelledby="online-heading">
 <h1 id="online-heading">Cerca nella biblioteca</h1>
-<p class="intro">Ricerca bibliografica online in Open Library: opere, edizioni, autori e ISBN. Le schede rimandano ai servizi di lettura o prestito quando disponibili.</p>
-<form id="ol-form"><input id="ol-query" type="search" required maxlength="250" placeholder="Titolo, autore o ISBN" aria-label="Titolo, autore o ISBN"><select id="ol-language" aria-label="Lingua"><option value="">Tutte le lingue</option><option value="ita">Italiano</option><option value="eng">Inglese</option><option value="spa">Spagnolo</option><option value="fre">Francese</option><option value="ger">Tedesco</option></select><button class="solid" type="submit">Cerca</button></form>
-<div class="links" id="ol-links" hidden><a id="ol-direct" target="_blank" rel="noopener noreferrer">Open Library</a><a id="ol-google" target="_blank" rel="noopener noreferrer">Google Libri</a><a id="ol-worldcat" target="_blank" rel="noopener noreferrer">WorldCat</a></div>
+<div class="sources" role="group" aria-label="Fonte della ricerca"><button id="aa-choice" aria-pressed="true">Anna’s Archive</button><button id="ol-choice" aria-pressed="false">Open Library</button></div>
+<p id="aa-intro" class="intro">Indice parziale di Anna’s Archive su <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index" target="_blank" rel="noopener noreferrer">Hugging Face</a> · 11,8 milioni di schede di Z-Library. La ricerca consulta questa copia dei metadati. Il sito originale è offline.</p>
+<p id="ol-intro" class="intro" hidden>Cerca opere, edizioni, autori e ISBN su Open Library. Le schede segnalano anche le possibilità di lettura e prestito.</p>
+<form id="ol-form"><input id="ol-query" type="search" required maxlength="250" placeholder="Titolo, autore o ISBN" aria-label="Titolo, autore o ISBN"><select hidden id="ol-language" aria-label="Lingua"><option value="">Tutte le lingue</option><option value="ita">Italiano</option><option value="eng">Inglese</option><option value="spa">Spagnolo</option><option value="fre">Francese</option><option value="ger">Tedesco</option></select><button class="solid" type="submit">Cerca</button></form>
+<div class="links" id="ol-links" hidden><a id="aa-direct" href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer/default/train" target="_blank" rel="noopener noreferrer">Consulta l’indice</a><a hidden id="ol-direct" target="_blank" rel="noopener noreferrer">Open Library</a><a id="ol-google" target="_blank" rel="noopener noreferrer">Google Libri</a><a id="ol-worldcat" target="_blank" rel="noopener noreferrer">WorldCat</a></div>
 <p id="ol-status" role="status">Inserisci un titolo, ad esempio Il deserto dei Tartari.</p>
 <div id="ol-results"></div><div class="paging" id="ol-paging" hidden><button class="outline" id="ol-prev">Indietro</button><span id="ol-page"></span><button class="outline" id="ol-next">Avanti</button></div>
-<p class="small">La ricerca viene inviata a Open Library. La presenza di una scheda non garantisce la disponibilità del testo integrale. Il catalogo locale qui sotto è separato.</p>
+<p class="small">La ricerca viene inviata al servizio selezionato. Le schede bibliografiche non garantiscono l’accesso al testo. Il catalogo locale resta separato.</p>
 </section>
 <details class="local-wrap" id="local-catalog"><summary>Catalogo locale · campione e importazione</summary>
 
@@ -119,7 +123,7 @@ function options(){
 }
 function view(fav){
  onlyFav=fav;$('all').classList.toggle('active',!fav);$('favs').classList.toggle('active',fav);
- document.querySelector('h1').textContent=fav?'Preferiti':'Biblioteca digitale';reset();
+ document.querySelector('#local-catalog .heading h1').textContent=fav?'Preferiti':'Biblioteca digitale';reset();
 }
 function reset(){for(let id of ['lang','ext','query','sort'])$(id).value='';$('linked').checked=false;run()}
 function run(){
@@ -189,7 +193,7 @@ $('query').oninput=run;for(let id of ['lang','ext','linked','sort'])$(id).onchan
 $('toggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('toggle').setAttribute('aria-expanded',!$('filters').hidden)};
 $('clear').onclick=()=>{$('lang').value=$('ext').value='';$('linked').checked=false;run()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('dialog').open&&document.activeElement!==$('query')&&document.activeElement!==$('ol-query')){e.preventDefault();$('query').focus()}});
-$('help').onclick=$('about').onclick=()=>modal('<h2>Come funziona</h2><p>Il catalogo contiene 100 schede di esempio, comprese due di prova. Puoi cercare parole in qualsiasi ordine, anche senza accenti. I segnalibri restano in questo browser. Le copertine sono illustrazioni grafiche generate dal programma.</p><p>Con <b>Importa</b> aggiungi metadati e associa un file .torrent v1. Le importazioni restano nella pagina fino a quando la ricarichi. I file e le ricerche restano nel browser.</p><p>Il magnet indica il file al tuo client BitTorrent. La pagina non si collega ai peer e non ne controlla la disponibilità.</p><p class="small">Progetto indipendente. <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer" target="_blank" rel="noopener noreferrer">Indice bibliografico</a> · <a href="https://www.bittorrent.org/beps/bep_0053.html" target="_blank" rel="noopener noreferrer">Selezione BEP 53</a></p>');
+$('help').onclick=$('about').onclick=()=>modal('<h2>Come funziona</h2><p>Il catalogo contiene 100 schede di esempio, comprese due di prova. Puoi cercare parole in qualsiasi ordine, anche senza accenti. I segnalibri restano in questo browser. Le copertine sono illustrazioni grafiche generate dal programma.</p><p>Con <b>Importa</b> aggiungi metadati e associa un file .torrent v1. Le importazioni restano nella pagina fino a quando la ricarichi. I file e le ricerche locali restano nel browser. Le ricerche online vengono inviate alla fonte selezionata, Hugging Face oppure Open Library.</p><p>Il magnet indica il file al tuo client BitTorrent. La pagina non si collega ai peer e non ne controlla la disponibilità.</p><p class="small">Progetto indipendente. <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer" target="_blank" rel="noopener noreferrer">Indice bibliografico</a> · <a href="https://www.bittorrent.org/beps/bep_0053.html" target="_blank" rel="noopener noreferrer">Selezione BEP 53</a></p>');
 $('import').onclick=()=>modal('<h2>Importa nel catalogo</h2><p>Per prima cosa aggiungi le schede. Puoi poi associare i file di un torrent usando l’MD5.</p><button class="wide solid" data-act="data">Scegli un catalogo</button><p class="small">CSV, TSV, JSON o JSONL fino a 20 MiB. Campi riconosciuti: title, author, isbn, md5, language, extension, filesize e torrent_path.</p><button class="wide outline" data-act="load">Scegli un file .torrent</button><p class="small">Torrent v1 fino a 32 MiB. L’elaborazione avviene sul dispositivo. Ricaricando la pagina torni al campione iniziale.</p>');
 function csv(s,delim){
  const rows=[];let line=[],word='',quote=false;
@@ -306,6 +310,85 @@ function showBook(d){
  info.append(link('Google Libri','https://books.google.com/books?q='+encodeURIComponent(search)),link('Biblioteche','https://search.worldcat.org/search?q='+encodeURIComponent(search)));
  card.append(image,info);results.append(card);
 }
+const dataset='P1ayer-1/annas-archive-index';
+const input=el('ol-query'), lang=el('ol-language'), aa=el('aa-choice'), ol=el('ol-choice');
+let source='anna';
+function selectSource(name){
+ source=name;
+ const anna=name==='anna';
+ aa.setAttribute('aria-pressed',String(anna));
+ ol.setAttribute('aria-pressed',String(!anna));
+ lang.hidden=anna;
+ input.placeholder=anna?'Titolo o autore':'Titolo, autore o ISBN';
+ input.setAttribute('aria-label', input.placeholder);
+ el('aa-intro').hidden=!anna;el('ol-intro').hidden=anna;
+ el('ol-direct').hidden=anna;el('aa-direct').hidden=!anna;
+}
+function showEntry(b){
+ const card=node('article');card.className='book archive';
+ const type=node('span',String(b.extension||'—').slice(0,8).toUpperCase());
+ const info=node('div'),title=b.title||'Senza titolo',author=b.author||'';
+ info.append(node('h2',title),node('p',author||'Autore non indicato'));
+ const details=[b.publisher,b.year,b.language,b.pages?b.pages+' pagine':'',Number(b.filesize)>0?(Number(b.filesize)/1048576).toLocaleString('it',{maximumFractionDigits:2})+' MiB':''].filter(Boolean);
+ if(details.length)info.append(node('p',details.join(' · ')));
+ if(b.zlibrary_id)info.append(node('p','Z-Library · ID '+b.zlibrary_id));
+ const term=encodeURIComponent([title,author].join(' ').trim());
+ info.append(link('Google Libri','https://books.google.com/books?q='+term),link('Biblioteche','https://search.worldcat.org/search?q='+term));
+ card.append(type,info);results.append(card);
+}
+const normal=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function rankEntry(b,query){
+ const title=normal(b.title),author=normal(b.author),text=title+' '+author;
+ return title===query?4:title.includes(query)?3:author.includes(query)?2:query.split(' ').every(w=>text.includes(w))?1:0;
+}
+function exactFilter(term){
+ const title=term.toLocaleLowerCase('it').replace(/^./u,c=>c.toUpperCase());
+ const cases=new Set([term,title,term.toLowerCase(),term.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase()),title.replace(/\p{L}+$/u,w=>w[0].toUpperCase()+w.slice(1))]);
+ return [...cases].flatMap(t=>['title','author'].map(key=>'"'+key+'"=\''+t.replaceAll("'","''")+"'")).join(' OR ');
+}
+async function archive(n,signal,own){
+ const term=current.query, offset=(n-1)*limit;
+ async function request(mode){
+   const p=new URLSearchParams({dataset,config:'default',split:'train',offset:String(offset),length:String(limit)});
+   if(mode==='search')p.set('query',term);else p.set('where',exactFilter(term));
+   const r=await fetch('https://datasets-server.huggingface.co/'+mode+'?'+p,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const data=await r.json();
+   if(!Array.isArray(data.rows))throw Error('Formato imprevisto');
+   return data;
+ }
+ let data;
+ try{data=await request(current.mode)}
+ catch(err){
+   if(signal.aborted||own!==generation||current.mode==='filter'||term.length>100)throw err;
+   status.textContent='Ricerca per parole non disponibile. Verifico titolo o autore esatto…';
+   current.mode='filter';data=await request('filter');
+ }
+ if(own!==generation)return;
+ const key=normal(term);
+ const rows=data.rows.map(x=>x.row).filter(Boolean).sort((a,b)=>rankEntry(b,key)-rankEntry(a,key));
+ const total=Number(data.num_rows_total??offset+rows.length);
+ const note=(current.mode==='filter'?' · Solo corrispondenze esatte':'')+(data.partial?' · Risposta parziale':'');
+ status.textContent='Indice di Anna’s Archive · '+(rows.length?total.toLocaleString('it')+' schede'+(current.mode==='search'?' · Ricerca anche nelle descrizioni':''):'Nessuna scheda trovata in questa raccolta')+note;
+ rows.forEach(showEntry);
+ if(!rows.length)status.append(' Prova con il cognome o passa a Open Library.');
+ paging.hidden=!(n>1||total>limit);
+ el('ol-prev').disabled=n===1;el('ol-next').disabled=offset+rows.length>=total||!rows.length;
+ el('ol-page').textContent='Pagina '+n;
+}
+function submitQuery(){
+ const query=input.value.trim();
+ if(!query)return;
+ current={query,language:lang.value,source,mode:'search'};
+ load(1);
+}
+function change(name){
+ if(source===name)return;
+ selectSource(name);
+ if(input.value.trim())submitQuery();
+ else{controller?.abort();generation++;current=null;results.replaceChildren();paging.hidden=el('ol-links').hidden=true;status.textContent='Inserisci un titolo o un autore.';input.focus()}
+}
+aa.onclick=()=>change('anna');ol.onclick=()=>change('ol');
 async function load(n){
  if(!current)return;
  if(controller)controller.abort();
@@ -319,23 +402,24 @@ async function load(n){
  el('ol-google').href='https://books.google.com/books?q='+encodeURIComponent(current.query);
  el('ol-worldcat').href='https://search.worldcat.org/search?q='+encodeURIComponent(current.query);
  el('ol-links').hidden=false;
- const timeout=setTimeout(()=>controller&&own===generation&&controller.abort(),15000);
+ const timeout=setTimeout(()=>controller&&own===generation&&controller.abort(),30000);
  try{
+ if(current.source==='anna'){await archive(n,signal,own);return}
  const response=await fetch('https://openlibrary.org/search.json?'+params,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
  if(!response.ok)throw Error('HTTP '+response.status);
  const data=await response.json();if(own!==generation)return;
  if(!Array.isArray(data.docs))throw Error('Risposta non valida');
  const total=Number(data.numFound??data.num_found??data.docs.length);
  data.docs.forEach(showBook);
- status.textContent=total?new Intl.NumberFormat('it').format(total)+' opere trovate'+(data.numFoundExact===false?' (stima)':''):'Nessun risultato. Prova con meno parole o senza filtro di lingua.';
+ status.textContent='Open Library · '+(total?new Intl.NumberFormat('it').format(total)+' opere trovate'+(data.numFoundExact===false?' (stima)':''):'Nessun risultato. Prova con meno parole o senza filtro di lingua.');
  if(data.docs.length){paging.hidden=false;el('ol-prev').disabled=page<=1;el('ol-next').disabled=data.docs.length<limit||page*limit>=total;el('ol-page').textContent='Pagina '+page}
- }catch(err){if(own!==generation)return;status.textContent='Il servizio di ricerca non risponde. Puoi aprire direttamente Open Library, Google Libri o WorldCat dai collegamenti qui sopra.'}
+ }catch(err){if(own!==generation)return;status.textContent=current.source==='anna'?'Indice di Anna’s Archive non raggiungibile su Hugging Face'+(/^HTTP \d+$/.test(err.message)?' ('+err.message+')':'')+'. Riprova o seleziona Open Library per cercare lo stesso titolo.':'Il servizio di ricerca non risponde. Puoi aprire direttamente Open Library, Google Libri o WorldCat dai collegamenti qui sopra.'}
  finally{clearTimeout(timeout)}
 }
-el('ol-form').addEventListener('submit',e=>{e.preventDefault();const query=el('ol-query').value.trim();if(!query)return;current={query,language:el('ol-language').value};load(1)});
+el('ol-form').addEventListener('submit',e=>{e.preventDefault();submitQuery()});
 el('ol-prev').onclick=()=>load(Math.max(1,page-1));el('ol-next').onclick=()=>load(page+1);
 for(const id of ['all','favs','import'])el(id).addEventListener('click',()=>{el('local-catalog').open=true});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!el('local-catalog').open&&document.activeElement!==el('ol-query')&&!el('dialog').open){e.preventDefault();e.stopImmediatePropagation();el('ol-query').focus()}},true);
-const q=new URLSearchParams(location.search).get('q');if(q&&q.length<=250){el('ol-query').value=q;current={query:q,language:''};load(1)}
+const params=new URLSearchParams(location.search),q=params.get('q');selectSource(params.get('source')==='ol'?'ol':'anna');if(q&&q.length<=250){input.value=q;submitQuery()}
 })();
 </script></html>
