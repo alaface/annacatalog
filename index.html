@@ -34,6 +34,7 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif)
 .online{margin:36px 0 25px}.online h1{margin-bottom:12px}.online .intro{color:var(--light);max-width:70ch;margin-bottom:20px}.online form{display:flex;gap:10px;flex-wrap:wrap}.online form input{flex:1;min-width:180px;border:1px solid #c7d4cd;border-radius:10px;background:white;padding:14px;font:inherit}.online form button{min-height:52px}.online .links{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0;font-size:.9rem}.online a{color:var(--accent)}.online #ol-status{margin:16px 0;color:var(--light)}.online #ol-results{display:grid;gap:10px}.online .book{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px;background:white;border:1px solid var(--line);border-radius:12px}.online .book img{width:56px;max-height:90px;object-fit:contain;background:#e4eee6}.online .book h2{font:600 1.3rem var(--serif);margin-bottom:5px}.online .book p{font-size:.9rem;color:var(--light);margin:4px 0}.online .book a{display:inline-block;margin:8px 14px 0 0}.online .paging{display:flex;align-items:center;gap:12px;margin:14px 0}.local-wrap{margin:20px 0}.local-wrap>summary{cursor:pointer;padding:15px 18px;background:white;border:1px solid var(--line);border-radius:12px;font-weight:600;color:var(--accent)}.local-wrap[open]>summary{margin-bottom:12px}
 .sources{display:flex;gap:5px;background:#e7eee9;width:fit-content;max-width:100%;padding:4px;border-radius:12px;margin:17px 0 14px}.sources button{padding:10px 16px;color:#365751}.sources button[aria-pressed=true]{color:#fff;background:var(--accent)}.online .intro{max-width:84ch;font-size:.94rem}.online .archive>span{display:grid;place-items:center;background:var(--sea);color:var(--accent);font:bold .76rem/1.2 monospace;min-height:64px;border-radius:8px;align-self:start}.online .book{overflow-wrap:anywhere}.online .book>div{min-width:0}.online .small{margin-top:14px}
 @media(max-width:550px){.sources{width:100%}.sources button{flex:1;padding:10px 4px;font-size:.87rem}.online{margin-top:22px}.online .book{padding:12px;gap:10px}.online form input{min-width:0;width:100%;flex:1 1 150px}.online select:not([hidden]){order:3;width:100%}}
+.transfer,.ws-tools,#free-results>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}.transfer small{color:var(--light);overflow-wrap:anywhere;min-width:0}.transfer button{min-height:36px;font-size:.87rem;padding:6px 12px}.ws-tools select{min-height:40px;max-width:100%}.ws-tools button{padding:8px 12px;min-height:40px}.ws-tools button:hover,.transfer .solid:hover{color:white;background:#0b493f}.ws-tools{margin:12px 0}.ws-tools small{color:var(--light)}#free-results{padding:16px;background:#e7f2ed;border-radius:12px;margin:10px 0;font-size:.92rem}#free-results>div{border-top:1px solid #c8ddd2;padding:10px 0}#free-results>div>a:first-child{flex:1 1 180px;color:var(--ink);overflow-wrap:anywhere}#free-results .ws-file{padding:7px 11px;background:var(--accent);border-radius:7px;color:white;font-weight:600;text-decoration:none}#free-results>a{display:inline-block;margin-top:8px}
 </style>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" stroke-width="2.4"><rect x="3" y="7" width="6" height="24" rx="1"/><rect x="12" y="3" width="6" height="28" rx="1"/><path d="M3 13h6m3 12h6M21 9l6-2 7 22-6 2zM26 24l6-2"/></svg>AnnaCatalog</div>
 <nav><button class="active" id="all">Catalogo</button><button id="favs"><i data-i="bookmark"></i>Preferiti</button></nav>
@@ -45,6 +46,8 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif)
 <p id="aa-intro" class="intro">Indice parziale di Anna’s Archive su <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index" target="_blank" rel="noopener noreferrer">Hugging Face</a> · 11,8 milioni di schede di Z-Library. Gli esempi e i risultati già trovati in questa sessione compaiono subito. La ricerca online prosegue in parallelo.</p>
 <p id="ol-intro" class="intro" hidden>Cerca opere, edizioni, autori e ISBN su Open Library. Le schede segnalano anche le possibilità di lettura e prestito.</p>
 <form id="ol-form"><input id="ol-query" type="search" required maxlength="250" placeholder="Titolo, autore o ISBN" aria-label="Titolo, autore o ISBN"><select hidden id="ol-language" aria-label="Lingua"><option value="">Tutte le lingue</option><option value="ita">Italiano</option><option value="eng">Inglese</option><option value="spa">Spagnolo</option><option value="fre">Francese</option><option value="ger">Tedesco</option></select><button class="solid" type="submit">Cerca</button></form>
+<div class="ws-tools"><button type="button" class="solid" id="find-download">Cerca EPUB e PDF su Wikisource</button><select id="ws-lang" aria-label="Lingua Wikisource"><option value="it">Italiano</option><option value="en">Inglese</option><option value="es">Spagnolo</option><option value="fr">Francese</option><option value="de">Tedesco</option></select><small>Usa il titolo inserito sopra. Le edizioni possono differire.</small></div>
+<div id="free-results" aria-live="polite" hidden></div>
 <div class="links" id="ol-links" hidden><a id="aa-direct" href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer/default/train" target="_blank" rel="noopener noreferrer">Consulta l’indice</a><a hidden id="ol-direct" target="_blank" rel="noopener noreferrer">Open Library</a><a id="ol-google" target="_blank" rel="noopener noreferrer">Google Libri</a><a id="ol-worldcat" target="_blank" rel="noopener noreferrer">WorldCat</a></div>
 <p id="ol-status" role="status">Inserisci un titolo, ad esempio Il deserto dei Tartari.</p>
 <div id="ol-results"></div><div class="paging" id="ol-paging" hidden><button class="outline" id="ol-prev">Indietro</button><span id="ol-page"></span><button class="outline" id="ol-next">Avanti</button></div>
@@ -162,7 +165,9 @@ async function copy(text){
  try{await navigator.clipboard.writeText(text);close();toast('Copiato negli appunti')}catch{modal('<h2>Copia il testo</h2><p><code>'+esc(text)+'</code></p>')}
 }
 function mag(b){return 'magnet:?xt=urn:btih:'+b.hash+'&so='+(b.index-1)}
+let magnetBook=null;
 function magnet(b){
+ magnetBook=b;
  modal('<h2>Collegamento magnet</h2><p>'+esc(b.title)+'</p>'+line('File selezionato',b.file)+line('Posizione',num(b.index))+line('Dimensione',size(b.size))+'<p><b>Controlla la selezione nel client prima di avviare il trasferimento.</b> Se il client ignora il parametro <code>so</code>, potrebbe scaricare l’intera raccolta ('+size(b.total)+').</p><p class="small">Il client BitTorrent può rendere visibile il tuo indirizzo IP e condividere i dati ricevuti. Usa il link solo per contenuti che sei autorizzato a trasferire.</p><button class="solid wide" data-act="copyMag">'+icon('copy')+'Copia magnet per il client</button>')
 }
 function exportBook(b){
@@ -185,7 +190,7 @@ document.addEventListener('click',e=>{
  case 'data':$('data').click();break;
  case 'magnet':magnet(selected);break;
  case 'md5':copy(selected.md5);break;
- case 'copyMag':copy(mag(selected));break;
+ case 'copyMag':if(magnetBook)copy(mag(magnetBook));break;
  }
 });
 $('all').onclick=()=>view(false);$('favs').onclick=()=>view(true);
@@ -193,7 +198,7 @@ $('query').oninput=run;for(let id of ['lang','ext','linked','sort'])$(id).onchan
 $('toggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('toggle').setAttribute('aria-expanded',!$('filters').hidden)};
 $('clear').onclick=()=>{$('lang').value=$('ext').value='';$('linked').checked=false;run()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('dialog').open&&document.activeElement!==$('query')&&document.activeElement!==$('ol-query')){e.preventDefault();$('query').focus()}});
-$('help').onclick=$('about').onclick=()=>modal('<h2>Come funziona</h2><p>Il catalogo contiene 100 schede di esempio, comprese due di prova. Puoi cercare parole in qualsiasi ordine, anche senza accenti. I segnalibri restano in questo browser. Le copertine sono illustrazioni grafiche generate dal programma.</p><p>Con <b>Importa</b> aggiungi metadati e associa un file .torrent v1. Le importazioni restano nella pagina fino a quando la ricarichi. I file e le ricerche locali restano nel browser. Le ricerche online vengono inviate alla fonte selezionata, Hugging Face oppure Open Library.</p><p>Il magnet indica il file al tuo client BitTorrent. La pagina non si collega ai peer e non ne controlla la disponibilità.</p><p class="small">Progetto indipendente. <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer" target="_blank" rel="noopener noreferrer">Indice bibliografico</a> · <a href="https://www.bittorrent.org/beps/bep_0053.html" target="_blank" rel="noopener noreferrer">Selezione BEP 53</a></p>');
+$('help').onclick=$('about').onclick=()=>modal('<h2>Come funziona</h2><p>Il catalogo contiene 100 schede di esempio, comprese due di prova. Puoi cercare parole in qualsiasi ordine, anche senza accenti. I segnalibri restano in questo browser. Le copertine sono illustrazioni grafiche generate dal programma.</p><p>Con <b>Importa</b> aggiungi metadati e associa un file .torrent v1. Le importazioni restano nella pagina fino a quando la ricarichi. I file e le ricerche locali restano nel browser. Le ricerche online vengono inviate alla fonte selezionata, Hugging Face oppure Open Library. Con <b>Cerca EPUB e PDF su Wikisource</b> invii il titolo anche a Wikisource. I link di esportazione si riferiscono ai testi di Wikisource. Per le schede dell’indice che indicano una raccolta, puoi associare un file .torrent già in tuo possesso.</p><p>Il magnet indica il file al tuo client BitTorrent. La pagina non si collega ai peer e non ne controlla la disponibilità.</p><p class="small">Progetto indipendente. <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer" target="_blank" rel="noopener noreferrer">Indice bibliografico</a> · <a href="https://www.bittorrent.org/beps/bep_0053.html" target="_blank" rel="noopener noreferrer">Selezione BEP 53</a></p>');
 $('import').onclick=()=>modal('<h2>Importa nel catalogo</h2><p>Per prima cosa aggiungi le schede. Puoi poi associare i file di un torrent usando l’MD5.</p><button class="wide solid" data-act="data">Scegli un catalogo</button><p class="small">CSV, TSV, JSON o JSONL fino a 20 MiB. Campi riconosciuti: title, author, isbn, md5, language, extension, filesize e torrent_path.</p><button class="wide outline" data-act="load">Scegli un file .torrent</button><p class="small">Torrent v1 fino a 32 MiB. L’elaborazione avviene sul dispositivo. Ricaricando la pagina torni al campione iniziale.</p>');
 function csv(s,delim){
  const rows=[];let line=[],word='',quote=false;
@@ -266,7 +271,7 @@ for(let id of ['data','torrent'])$(id).onchange=async e=>{
  if(file.size>(id==='data'?20:32)*1048576)throw Error('File troppo grande per la versione web.');
  if(id==='torrent'){
  let map=await readTorrent(await file.arrayBuffer(),file.name);
- let n=0;for(let b of items)if(matchBook(b,map))n++;localIndex=map;render();toast('Schede associate al torrent: '+num(n));return
+ let n=0;for(let b of items)if(matchBook(b,map))n++;localIndex=map;render();toast('Schede associate al torrent: '+num(n));document.dispatchEvent(new CustomEvent('annacatalog-torrent',{detail:n}));return
  }
  let s=(await file.text()).trim().replace(/^\uFEFF/,'');
  let list;if(/\.csv$|\.tsv$/i.test(file.name))list=csv(s,/\.tsv$/i.test(file.name)?'\t':s.split('\n')[0].includes(';')?';':',');
@@ -324,6 +329,91 @@ function selectSource(name){
  el('aa-intro').hidden=!anna;el('ol-intro').hidden=anna;
  el('ol-direct').hidden=anna;el('aa-direct').hidden=!anna;
 }
+const torrentViews=new Map();
+const associated=new Map();
+function matchingBook(b){
+ const md5=String(b.md5||'').toLowerCase();
+ if(!/^[a-f0-9]{32}$/.test(md5))return;
+ const book={md5,title:b.title,size:Number(b.filesize)||0};
+ if(matchBook(book,localIndex)||matchBook(book,associated)||matchBook(book,sampleMatches)){
+   associated.set(md5,book);
+   return book;
+ }
+}
+function torrentActions(container,b){
+ container.replaceChildren();
+ const book=matchingBook(b);
+ if(book){
+  const button=node('button','Collegamento magnet');
+  button.className='solid';button.onclick=()=>magnet(book);
+  container.append(button);
+  return true;
+ }
+ const name=String(b.pilimi_torrent||'').trim();
+ const unavailable=Number(b.unavailable)===1;
+ if(unavailable||!name||!String(b.md5||'').match(/^[a-f0-9]{32}$/i)){
+  container.append(node('small',unavailable?'File segnalato come non disponibile.':'L’indice non fornisce un link di download per questa scheda.'));
+  return false;
+ }
+ const button=node('button','Associa .torrent');
+ button.className='outline';
+ button.onclick=()=>{
+  modal('<h2>Associa un torrent</h2><p>'+esc(b.title)+'</p><p>Questa scheda contiene il nome della raccolta, senza un indirizzo di download. Se possiedi il file indicato, selezionalo dal dispositivo.</p><p><code>'+esc(name)+'</code></p><p class="small">La verifica di MD5 e dimensione avviene nel browser. Se il file corrisponde, comparirà il collegamento magnet per il singolo libro.</p><button class="solid wide" data-act="load">Scegli il file .torrent</button>');
+ };
+ container.append(button,node('small',name));
+ return false;
+}
+document.addEventListener('annacatalog-torrent',e=>{
+ let n=0;
+ for(const [container,b] of torrentViews){
+  if(container.isConnected&&torrentActions(container,b)&&localIndex.get(String(b.md5).toLowerCase())?.hash===matchingBook(b)?.hash)n++;
+ }
+ if(torrentViews.size)toast(n?'Schede online abbinate: '+n:'Nessuna scheda online abbinata. Schede locali abbinate: '+e.detail);
+});
+const downloadArea=el('free-results'),findDownload=el('find-download'),wsLang=el('ws-lang');
+let wsRequest;
+function stopDownloads(){
+ wsRequest?.abort();wsRequest=null;
+ findDownload.disabled=false;downloadArea.hidden=true;downloadArea.replaceChildren();
+}
+wsLang.onchange=stopDownloads;
+input.addEventListener('input',stopDownloads);
+findDownload.onclick=async()=>{
+ const q=input.value.trim();
+ if(!q){input.focus();return}
+ stopDownloads();
+ const request=wsRequest=new AbortController(),language=wsLang.value;
+ const host='https://'+language+'.wikisource.org';
+ const feedback=node('p','Ricerca per titolo su Wikisource…');
+ downloadArea.hidden=false;downloadArea.append(feedback);findDownload.disabled=true;
+ const timer=setTimeout(()=>request.abort(),12000);
+ try{
+  const params=new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',generator:'search',gsrsearch:q,gsrnamespace:0,gsrwhat:'title',gsrlimit:25,prop:'pageprops',ppprop:'disambiguation',redirects:1});
+  const response=await fetch(host+'/w/api.php?'+params,{signal:request.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(request!==wsRequest)return;
+  if(data.error||(!data.query&&!data.batchcomplete))throw Error();
+  const pages=(data.query?.pages||[]).filter(p=>p.ns===0&&p.title&&!p.missing&&!p.title.includes('/')&&p.pageprops?.disambiguation===undefined)
+    .sort((a,b)=>Number(normal(b.title)===normal(q))-Number(normal(a.title)===normal(q))||a.index-b.index).slice(0,6);
+  feedback.textContent=pages.length?'Wikisource · Controlla il titolo e l’edizione prima di scaricare.':'Nessun titolo trovato su Wikisource. Prova con meno parole o cambia lingua.';
+  for(const p of pages){
+   const row=node('div'),title=p.title.replaceAll(' ','_');
+   row.append(link(p.title,host+'/wiki/'+encodeURIComponent(title)));
+   for(const format of ['epub','pdf']){
+    const a=link('Scarica '+format.toUpperCase(),'https://ws-export.wmcloud.org/?'+new URLSearchParams({format,lang:language,page:title}));
+    a.className='ws-file';row.append(a);
+   }
+   downloadArea.append(row);
+  }
+ }catch{
+  if(wsRequest===request)feedback.textContent='Wikisource non risponde. Riprova tra poco.';
+ }finally{
+  clearTimeout(timer);
+  if(wsRequest===request){findDownload.disabled=false;downloadArea.append(link('Apri la ricerca su Wikisource',host+'/wiki/Special:Search?'+new URLSearchParams({search:q})))}
+ }
+};
+
 function showEntry(b){
  const card=node('article');card.className='book archive';
  const type=node('span',String(b.extension||'—').slice(0,8).toUpperCase());
@@ -332,6 +422,7 @@ function showEntry(b){
  const details=[b.publisher,b.year,b.language,b.pages?b.pages+' pagine':'',Number(b.filesize)>0?(Number(b.filesize)/1048576).toLocaleString('it',{maximumFractionDigits:2})+' MiB':''].filter(Boolean);
  if(details.length)info.append(node('p',details.join(' · ')));
  if(b.zlibrary_id)info.append(node('p','Z-Library · ID '+b.zlibrary_id));
+ const box=node('div');box.className='transfer';torrentViews.set(box,b);torrentActions(box,b);info.append(box);
  const term=encodeURIComponent([title,author].join(' ').trim());
  info.append(link('Google Libri','https://books.google.com/books?q='+term),link('Biblioteche','https://search.worldcat.org/search?q='+term));
  card.append(type,info);results.append(card);
@@ -345,9 +436,9 @@ const initialRows=[
  {zlibrary_id:11270173,title:'Il Deserto dei tartari',author:'Dino Buzzati',year:'2013',language:'italian',extension:'epub'},
  {zlibrary_id:5476228,title:'Il deserto dei tartari',author:'Dino Buzzati [Buzzati, Dino]',year:'2012',language:'italian',extension:'epub'}
 ];
-if(typeof sample!=='undefined')for(const [zlibrary_id,title,author,language,extension,filesize] of sample.slice(2))
- initialRows.push({zlibrary_id,title,author,language,extension,filesize});
-const cacheKey='annacatalog.metadata.v2';
+if(typeof sample!=='undefined')for(const [zlibrary_id,title,author,language,extension,filesize,md5] of sample.slice(2))
+ initialRows.push({zlibrary_id,title,author,language,extension,filesize,md5});
+const cacheKey='annacatalog.metadata.v3';
 const cache=new Map();
 try{
  const list=JSON.parse(sessionStorage.getItem(cacheKey)||'[]');
@@ -364,7 +455,7 @@ function remember(rows){
 }
 function fields(b){
  const out={};
- for(const k of ['title','author','publisher','language','year','pages','extension','filesize','zlibrary_id']){
+ for(const k of ['title','author','publisher','language','year','pages','extension','filesize','zlibrary_id','md5','pilimi_torrent','unavailable']){
   if(typeof b[k]==='string'||typeof b[k]==='number')out[k]=String(b[k]).slice(0,700);
  }
  return out;
@@ -419,7 +510,7 @@ async function archive(n,signal,own){
    if(own!==generation)return;
    const ordered=[...records.values()].sort((a,b)=>b.rank-a.rank);
    const count=ordered.length,stored=count-live.size;
-   results.replaceChildren();
+   torrentViews.clear();results.replaceChildren();
    for(const {b} of ordered)showEntry(b);
    const details=[];
    if(live.size)details.push(live.size+' online');
@@ -466,7 +557,7 @@ async function load(n){
  if(!current)return;
  if(controller)controller.abort();
  controller=new AbortController();const own=++generation,signal=controller.signal;
- page=n;results.replaceChildren();paging.hidden=true;status.textContent='Ricerca in corso…';
+ page=n;torrentViews.clear();results.replaceChildren();paging.hidden=true;status.textContent='Ricerca in corso…';
  const compact=current.query.replace(/[\s-]/g,'');
  let q=/^(?:\d{13}|\d{9}[\dXx])$/.test(compact)?'isbn:'+compact:current.query;
  if(current.language)q+=' language:'+current.language;
