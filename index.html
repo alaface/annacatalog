@@ -37,6 +37,7 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif)
 .transfer,.ws-tools,#free-results>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}.transfer small{color:var(--light);overflow-wrap:anywhere;min-width:0}.transfer button{min-height:36px;font-size:.87rem;padding:6px 12px}.ws-tools select{min-height:40px;max-width:100%}.ws-tools button{padding:8px 12px;min-height:40px}.ws-tools button:hover,.transfer .solid:hover{color:white;background:#0b493f}.ws-tools{margin:12px 0}.ws-tools small{color:var(--light)}#free-results{padding:16px;background:#e7f2ed;border-radius:12px;margin:10px 0;font-size:.92rem}#free-results>div{border-top:1px solid #c8ddd2;padding:10px 0}#free-results>div>a:first-child{flex:1 1 180px;color:var(--ink);overflow-wrap:anywhere}#free-results .ws-file{padding:7px 11px;background:var(--accent);border-radius:7px;color:white;font-weight:600;text-decoration:none}#free-results>a{display:inline-block;margin-top:8px}
 #free-results .edition{flex:1 1 260px;overflow-wrap:anywhere}#free-results .edition>a{color:var(--ink);font-weight:600}#free-results .edition small{display:block;margin-top:4px;color:#48615a}#free-results>p{font-weight:600}#free-results>div{padding-bottom:2px}.ws-tools{color:var(--light);font-size:.9rem}.ws-tools label{font-size:.86rem}.ws-tools select{min-height:34px;font-size:.86rem}.transfer summary{cursor:pointer;color:var(--light);font-size:.86rem}.transfer details button{margin:6px 10px 0 0}.transfer a.ws-file{background:var(--accent);color:white;padding:8px 14px;border-radius:8px;text-decoration:none}#free-results .ws-file:hover,.transfer a.ws-file:hover{background:#0b493f}#free-results .ws-file{white-space:nowrap}
 .online .archive h2 a{margin:0;text-decoration-thickness:1px;text-underline-offset:4px}.online .originals{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0}.originals small,.originals details{width:100%;color:var(--light);font-size:.83rem}.online .originals>a{margin:0;padding:7px 10px;font-size:.86rem;font-weight:600;background:var(--sea);border-radius:7px;text-decoration:none}.online .originals>a:hover{background:#cce8d8;text-decoration:underline}.originals summary{cursor:pointer}.originals code{display:block;overflow-wrap:anywhere;margin-top:6px}.transfer:empty{display:none}
+.online .z-actions{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px}.online .z-actions a{margin:0;font-size:.91rem}.online a.z-id{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:600;border-radius:8px;min-height:42px;padding:8px 13px;text-decoration:none}.online a.z-id:after{content:"↗"}.online a.z-id:hover{background:#0b493f}.history>summary{font-size:.83rem;color:var(--light);cursor:pointer}.online .archive h2 a{overflow-wrap:anywhere}
 </style>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" stroke-width="2.4"><rect x="3" y="7" width="6" height="24" rx="1"/><rect x="12" y="3" width="6" height="28" rx="1"/><path d="M3 13h6m3 12h6M21 9l6-2 7 22-6 2zM26 24l6-2"/></svg>AnnaCatalog</div>
 <nav><button class="active" id="all">Catalogo</button><button id="favs"><i data-i="bookmark"></i>Preferiti</button></nav>
@@ -45,7 +46,7 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif)
 <section class="online" aria-labelledby="online-heading">
 <h1 id="online-heading">Cerca nella biblioteca</h1>
 <div class="sources" role="group" aria-label="Fonte della ricerca"><button id="aa-choice" aria-pressed="true">Anna’s Archive</button><button id="ol-choice" aria-pressed="false">Open Library</button></div>
-<p id="aa-intro" class="intro">Indice parziale di Anna’s Archive su <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index" target="_blank" rel="noopener noreferrer">Hugging Face</a> · 11,8 milioni di schede di Z-Library. Il titolo apre la scheda storica del file su Anna’s Archive. Al 18 dicembre 2026 i tre domini originali mostrano l’avviso di chiusura. I download da altre fonti sono indicati a parte.</p>
+<p id="aa-intro" class="intro">Indice parziale di Anna’s Archive su <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index" target="_blank" rel="noopener noreferrer">Hugging Face</a> · 11,8 milioni di schede di Z-Library. Apri Z-Library con il titolo o con l’ID. In alternativa puoi cercare il libro per titolo e autore.</p>
 <p id="ol-intro" class="intro" hidden>Cerca opere, edizioni, autori e ISBN su Open Library. Le schede segnalano anche le possibilità di lettura e prestito.</p>
 <form id="ol-form"><input id="ol-query" type="search" required maxlength="250" placeholder="Titolo, autore o ISBN" aria-label="Titolo, autore o ISBN"><select hidden id="ol-language" aria-label="Lingua"><option value="">Tutte le lingue</option><option value="ita">Italiano</option><option value="eng">Inglese</option><option value="spa">Spagnolo</option><option value="fre">Francese</option><option value="ger">Tedesco</option></select><button class="solid" type="submit">Cerca</button></form>
 <div class="ws-tools"><label for="ws-lang">Lingua Wikisource</label><select id="ws-lang" aria-label="Lingua Wikisource"><option value="it">Italiano</option><option value="en">Inglese</option><option value="es">Spagnolo</option><option value="fr">Francese</option><option value="de">Tedesco</option></select><small>Con Cerca verifichi anche i download su Internet Archive e Wikisource.</small></div>
@@ -200,7 +201,7 @@ $('query').oninput=run;for(let id of ['lang','ext','linked','sort'])$(id).onchan
 $('toggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('toggle').setAttribute('aria-expanded',!$('filters').hidden)};
 $('clear').onclick=()=>{$('lang').value=$('ext').value='';$('linked').checked=false;run()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('dialog').open&&document.activeElement!==$('query')&&document.activeElement!==$('ol-query')){e.preventDefault();$('query').focus()}});
-$('help').onclick=$('about').onclick=()=>modal('<h2>Come funziona</h2><p>Il catalogo contiene 100 schede di esempio, comprese due di prova. Puoi cercare parole in qualsiasi ordine, anche senza accenti. I segnalibri restano in questo browser. Le copertine sono illustrazioni grafiche generate dal programma.</p><p>Con <b>Importa</b> aggiungi metadati e associa un file .torrent v1. Le importazioni restano nella pagina fino a quando la ricarichi. I file e le ricerche locali restano nel browser. Seleziona il titolo per aprire la pagina storica di Anna’s Archive. I tre domini riportano alla stessa scheda del libro e possono mostrare l’avviso di chiusura. I vecchi indirizzi dei singoli server di download non fanno parte dell’indice.</p><p>Con Cerca invii il testo a Internet Archive, Wikisource e alla fonte selezionata (Hugging Face oppure Open Library). I download compaiono per primi, con il titolo e la fonte di ogni edizione. I file di Internet Archive compaiono anche nella scheda di Anna se il codice MD5 corrisponde. Per le schede dell’indice che indicano una raccolta, puoi associare un file .torrent già in tuo possesso.</p><p>Il magnet indica il file al tuo client BitTorrent. La pagina non si collega ai peer e non ne controlla la disponibilità.</p><p class="small">Progetto indipendente. <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer" target="_blank" rel="noopener noreferrer">Indice bibliografico</a> · <a href="https://www.bittorrent.org/beps/bep_0053.html" target="_blank" rel="noopener noreferrer">Selezione BEP 53</a></p>');
+$('help').onclick=$('about').onclick=()=>modal('<h2>Come funziona</h2><p>Il catalogo contiene 100 schede di esempio, comprese due di prova. Puoi cercare parole in qualsiasi ordine, anche senza accenti. I segnalibri restano in questo browser. Le copertine sono illustrazioni grafiche generate dal programma.</p><p>Con <b>Importa</b> aggiungi metadati e associa un file .torrent v1. Le importazioni restano nella pagina fino a quando la ricarichi. I file e le ricerche locali restano nel browser. Tocca il titolo o l’ID per aprire Z-Library. Se la scheda non si apre, scegli Cerca su Z-Library. Gli indirizzi storici di Anna’s Archive sono raccolti in un menu separato. I vecchi indirizzi dei singoli server di download non fanno parte dell’indice.</p><p>Con Cerca invii il testo a Internet Archive, Wikisource e alla fonte selezionata (Hugging Face oppure Open Library). I download compaiono per primi, con il titolo e la fonte di ogni edizione. I file di Internet Archive compaiono anche nella scheda di Anna se il codice MD5 corrisponde. Per le schede dell’indice che indicano una raccolta, puoi associare un file .torrent già in tuo possesso.</p><p>Il magnet indica il file al tuo client BitTorrent. La pagina non si collega ai peer e non ne controlla la disponibilità.</p><p class="small">Progetto indipendente. <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer" target="_blank" rel="noopener noreferrer">Indice bibliografico</a> · <a href="https://www.bittorrent.org/beps/bep_0053.html" target="_blank" rel="noopener noreferrer">Selezione BEP 53</a></p>');
 $('import').onclick=()=>modal('<h2>Importa nel catalogo</h2><p>Per prima cosa aggiungi le schede. Puoi poi associare i file di un torrent usando l’MD5.</p><button class="wide solid" data-act="data">Scegli un catalogo</button><p class="small">CSV, TSV, JSON o JSONL fino a 20 MiB. Campi riconosciuti: title, author, isbn, md5, language, extension, filesize e torrent_path.</p><button class="wide outline" data-act="load">Scegli un file .torrent</button><p class="small">Torrent v1 fino a 32 MiB. L’elaborazione avviene sul dispositivo. Ricaricando la pagina torni al campione iniziale.</p>');
 function csv(s,delim){
  const rows=[];let line=[],word='',quote=false;
@@ -491,7 +492,7 @@ function annaRecord(row){
 }
 function addOriginalLinks(info,record,title){
  if(!record){
-  info.append(node('p','Identificativo MD5 assente. Scheda originale non ricostruibile.'));
+
   return;
  }
  const group=node('div');group.className='originals';
@@ -506,23 +507,38 @@ function addOriginalLinks(info,record,title){
  details.append(node('code',record.id));
  const wb=link('Cerca copie della pagina su Wayback Machine','https://web.archive.org/web/*/'+record.urls[0]);
  details.append(wb);
- group.append(details);info.append(group);
+ group.append(details);
+ const history=node('details');history.className='history';
+ history.append(node('summary','Anna’s Archive · link storici non attivi'),group);info.append(history);
 }
 
+function zLinks(b){
+ const id=String(b.zlibrary_id??'').trim();
+ if(!/^[1-9][0-9]{0,14}$/.test(id))return null;
+ const query=[b.title,b.author].filter(Boolean).join(' ').replace(/[\/\\?#]+/g,' ').replace(/\s+/g,' ').trim();
+ const base='https://z-library.sk';
+ const search=base+'/s/'+encodeURIComponent(query||id);
+ return {id,url:base+'/book/'+id,search};
+}
 function showEntry(b){
  const card=node('article');card.className='book archive';
  const type=node('span',String(b.extension||'—').slice(0,8).toUpperCase());
  const info=node('div'),title=b.title||'Senza titolo',author=b.author||'';
- const record=annaRecord(b),heading=node('h2');
- if(record){
-  const a=link(title,record.urls[0]);a.title='Scheda storica di Anna’s Archive · '+record.id;
+ const record=annaRecord(b),heading=node('h2'),z=zLinks(b);
+ if(z){
+  const a=link(title,z.url);a.title='Z-Library · ID '+z.id;
   heading.append(a);
  }else heading.textContent=title;
  info.append(heading,node('p',author||'Autore non indicato'));
- addOriginalLinks(info,record,title);
  const details=[b.publisher,b.year,b.language,b.pages?b.pages+' pagine':'',Number(b.filesize)>0?(Number(b.filesize)/1048576).toLocaleString('it',{maximumFractionDigits:2})+' MiB':''].filter(Boolean);
  if(details.length)info.append(node('p',details.join(' · ')));
- if(b.zlibrary_id)info.append(node('p','Z-Library · ID '+b.zlibrary_id));
+ if(z){
+  const actions=node('div');actions.className='z-actions';
+  const a=link('Z-Library · ID '+z.id,z.url);a.className='z-id';
+  const alt=link('Cerca su Z-Library',z.search);
+  actions.append(a,alt);info.append(actions);
+ }
+ addOriginalLinks(info,record,title);
  const box=node('div');box.className='transfer';torrentViews.set(box,b);torrentActions(box,b);info.append(box);
  const term=encodeURIComponent([title,author].join(' ').trim());
  info.append(link('Google Libri','https://books.google.com/books?q='+term),link('Biblioteche','https://search.worldcat.org/search?q='+term));
