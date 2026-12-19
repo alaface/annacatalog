@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>AnnaCatalog · Biblioteca digitale</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b302e;--light:#60726e;--line:#dce2dd;--accent:#126052;--paper:#f8f9f6;--sea:#e5f2ea;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:transparent;font-size:.94rem;font-weight:550;padding:0;border-radius:9px}button:hover{color:var(--accent);background:#e9efea}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d29f40;outline-offset:2px}svg{flex:none;width:19px;height:19px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1230px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}header .wrap,nav,.group,.bar,.row,.heading,.controls,.tools,.line,.pages{display:flex;align-items:center}header .wrap{height:77px;gap:54px}.brand{display:flex;align-items:center;gap:10px;color:#143e36;font: bold 1.62rem var(--serif);letter-spacing:-1.1px}.brand svg{width:36px;height:36px;color:var(--accent)}
+nav{gap:27px;height:100%}nav button{height:100%;color:var(--light);border-radius:0;border-bottom:3px solid transparent;padding:3px 3px 0}nav button:hover{background:none}nav .active{color:var(--accent);border-color:var(--accent)}
+.tools{margin-left:auto;gap:14px}.outline,.solid,select{background:white;border:1px solid #cfd9d3;min-height:42px;padding:0 16px;border-radius:9px}.solid{background:var(--accent);color:white;border-color:var(--accent)}.solid:hover{background:#0b493f;color:white}.icon{width:38px;height:38px;color:var(--light);flex-shrink:0}.icon svg{width:21px;height:21px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif);letter-spacing:-.04em}
+.heading{margin:38px 0 23px;gap:16px}.number{background:#e4eee6;color:#245947;font-size:.88rem;border-radius:20px;padding:5px 12px;white-space:nowrap;font-weight:550}
+.controls{gap:12px}.search{position:relative;display:flex;align-items:center;flex:1;min-width:0;background:white;border:1px solid #c7d4cd;border-radius:12px;height:57px;padding:0 12px 0 19px;box-shadow:0 2px 4px #143e3605;color:var(--light)}.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #cfe7dd}.search input{border:none;background:transparent;padding:0 14px;font-size:1.05rem;flex:1;min-width:0;outline:none;color:var(--ink)}.search input::placeholder{color:#697873}.search svg{width:22px;height:22px}kbd{border:1px solid var(--line);border-radius:6px;background:#f8faf8;padding:1px 9px;font:1rem/1.5 monospace}
+.controls .outline{height:56px;border-radius:12px;padding:0 22px}.controls .active{background:var(--sea);color:var(--accent);border-color:#93b8ab}
+#filters{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding-top:15px}#filters label{font-size:.94rem}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23374f47' stroke-width='1.7'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:36px;font-size:.93rem}
+[hidden]{display:none!important}.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(336px,1fr);gap:26px;align-items:start;margin-top:27px}.panel{border-radius:16px;border:1px solid var(--line);background:white;overflow:hidden}
+.bar,.line,.pages{justify-content:space-between;gap:8px}.bar{padding:13px 20px;border-bottom:1px solid var(--line)}.bar h2{font-size:1.04rem;letter-spacing:-.02em}.bar select{border:0;background-color:transparent;min-height:33px;font-size:.89rem;color:#425650;padding-left:5px;padding-right:28px;background-position:right 4px center}.row{padding:0 16px 0 0;border-bottom:1px solid #e6ebe6;position:relative}.row.current{background:#eaf4ee;box-shadow:inset 4px 0 var(--accent)}.row:hover{background:#f2f6f2}.row.current:hover{background:#e6f2ec}
+.item{padding:13px 15px 13px 21px;text-align:left;flex:1;justify-content:flex-start;min-width:0;gap:16px;border-radius:0}.item:hover{background:none}.text{flex:1;min-width:0}.text strong,.text small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.text strong{font:600 1.16rem/1.35 var(--serif);letter-spacing:-.015em}.text small{font-size:.91rem;color:var(--light);font-weight:400;margin-top:2px}.properties{display:flex;gap:18px;align-items:center;font-size:.875rem;font-weight:400;color:#4d625c}
+.tag{display:inline-block;white-space:nowrap;border-radius:5px;padding:4px 7px;background:#eef1ed;color:#4d655b;font:600 .75rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase}.current .tag{background:#d8e9de}.saved{color:var(--accent)}.saved svg{fill:currentColor}.pages{padding:13px 18px;color:var(--light);font-size:.89rem}.group{gap:7px}
+.cover{position:relative;flex:none;width:43px;aspect-ratio: .69;color:#fff4d9;overflow:hidden;border-radius:2px 4px 4px 2px;box-shadow:0 2px 4px #071d181c,inset 3px 0 3px #0003;container-type:inline-size;display:block;background:var(--base)}.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0003 0%,#fff2 3%,#0002 5%,transparent 8%,transparent 97%,#0002)}
+.cover svg{width:100%;height:100%;position:absolute;inset:0;stroke:none}.cover b,.cover i{display:block;text-align:center;position:absolute;left:7%;width:89%;z-index:1;font:normal 7cqw/1.2 var(--serif);overflow:hidden}.cover b{top:17%;font-weight:500;letter-spacing:.015em;max-height:33%}.cover i{top:7%;font-size:4.7cqw;text-transform:uppercase;white-space:nowrap;text-overflow:ellipsis;letter-spacing:.08em}
+.art{height:226px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 60% 35%,#eef5ee,#dbe8e1)}.art .cover{width:123px;box-shadow:1px 1px 0 #c6cebe,2px 2px 0 #fbf3db,3px 3px 0 #b4bfae,4px 4px 0 #17483a,7px 14px 17px #1536283d;transform:perspective(770px) rotateY(-8deg) rotateZ(-5deg)}.art .icon{position:absolute;top:15px;right:15px;background:#ffffffde;border-radius:50%;z-index:2}.info{padding:21px 23px 22px}.info h2{font:normal 1.98rem/1.13 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}.info p{color:var(--light);margin:4px 0 13px}.line{font-size:.91rem;padding:5px 0}.line span{color:var(--light)}.line b{font-weight:550;text-align:right;overflow-wrap:anywhere;min-width:0}.line code{font: .84rem monospace}.line .icon{height:26px;width:26px}.line .icon svg{width:16px;height:16px}.detailborder{border-top:1px solid var(--line);margin:12px 0;padding-top:11px}.info .solid{width:100%;margin-top:13px;min-height:46px}.info .more{display:flex;width:100%;font-size:.9rem;color:var(--accent);padding:8px 0;margin-top:5px}.small{font-size:.865rem;color:var(--light)}footer{padding:24px 0 38px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.empty{padding:60px 25px;text-align:center}.empty p{margin:10px 0 18px;color:var(--light)}dialog{border:0;border-radius:18px;color:var(--ink);width:min(480px,94vw);padding:25px;box-shadow:0 16px 50px #10251e2b}dialog::backdrop{background:#0c231e70;backdrop-filter:blur(3px)}dialog h2{font:normal 1.9rem var(--serif);margin-right:33px}dialog p,dialog .group{margin:15px 0}dialog button.icon.close{position:absolute;right:14px;top:17px}dialog .group{flex-wrap:wrap}dialog .wide{display:flex;width:100%;margin:10px 0}dialog code{overflow-wrap:anywhere}dialog .line{flex-wrap:wrap}dialog .line b{max-width:100%}dialog .panel{margin-top:16px}dialog .art{height:195px}dialog .art .cover{width:104px}dialog a{color:var(--accent)}#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);padding:13px 19px;background:var(--ink);color:white;border-radius:12px;z-index:5;max-width:90%;width:max-content}
+@media(max-width:1020px){.layout{gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(306px,1fr)}header .wrap{gap:30px}.properties{gap:10px}.row{padding-right:8px}.item{gap:12px;padding-left:15px;padding-right:6px}.info{padding:18px}.properties>span:first-child{display:none}.tools{gap:6px}}
+@media(max-width:800px){.layout{display:block;margin-top:17px}aside{display:none}header .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:14px}.brand{font-size:1.45rem}.brand svg{width:30px}.tools{order:2}nav{order:3;width:100%;height:50px;margin-top:7px}.heading{margin:24px 0 16px}.properties>span:first-child{display:inline}.controls{gap:8px}.controls .outline{padding:0 15px;height:51px}.search{height:51px;padding:0 10px}.search input{padding:0 9px;font-size:1rem}kbd{display:none}.bar{padding:10px 13px}.bar h2{font-size:1rem}dialog.mobile{padding:0;max-height:91dvh}dialog.mobile .close{left:13px;top:15px;background:white;border-radius:50%;z-index:3}dialog.mobile .panel{margin:0;border:0}}
+@media(max-width:550px){.properties>span:first-child,.filtertext{display:none}.brand{font-size:1.31rem;gap:5px}.tools .outline{padding:0 11px;min-height:37px;font-size:.87rem}.tools .icon{width:30px}.text strong{font-size:1.07rem}.item{gap:11px;padding:12px}.item .cover{width:36px}.properties .tag{font-size:.66rem;padding:4px}.row{padding-right:4px}.controls .outline{width:48px}.wrap{width:93%}.heading{gap:10px}.number{font-size:.8rem}.icon{width:32px}.line{font-size:.9rem}#filters{gap:9px}.search input{font-size:1rem}.pages{padding:10px 12px}dialog{padding:19px}}
+</style>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" stroke-width="2.4"><rect x="3" y="7" width="6" height="24" rx="1"/><rect x="12" y="3" width="6" height="28" rx="1"/><path d="M3 13h6m3 12h6M21 9l6-2 7 22-6 2zM26 24l6-2"/></svg>AnnaCatalog</div>
+<nav><button class="active" id="all">Catalogo</button><button id="favs"><i data-i="bookmark"></i>Preferiti</button></nav>
+<div class="tools"><button class="outline" id="import"><i data-i="plus"></i>Importa</button><button class="icon" aria-label="Guida" id="help"><i data-i="help"></i></button></div></div></header>
+<main class="wrap">
+<div class="heading"><h1>Biblioteca digitale</h1><span class="number" id="count"></span></div>
+<div class="controls"><label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="Cerca titolo, autore, ISBN o MD5" aria-label="Cerca titolo, autore, ISBN o MD5" autocomplete="off"><kbd>/</kbd></label><button class="outline" id="toggle" aria-expanded="false" aria-label="Filtri"><i data-i="filter"></i><span class="filtertext">Filtri</span></button></div>
+<div id="filters" hidden><select id="lang" aria-label="Lingua"></select><select id="ext" aria-label="Formato"></select><label><input type="checkbox" id="linked"> Con file associato</label><button id="clear">Azzera filtri</button></div>
+<div class="layout"><section class="panel"><div class="bar"><h2 id="results" aria-live="polite"></h2><select id="sort" aria-label="Ordina"><option value="">In evidenza</option><option value="title">Titolo A–Z</option><option value="author">Autore A–Z</option><option value="size">Dimensione crescente</option></select></div><div id="rows"></div><div class="pages" id="pages"></div></section>
+<aside class="panel" id="side"></aside></div>
+<footer class="small"><span id="source"></span><button id="about">Informazioni sul catalogo</button></footer>
+</main>
+<dialog id="dialog"><button class="icon close" aria-label="Chiudi" id="exit"><i data-i="x"></i></button><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" hidden id="data" accept=".csv,.tsv,.json,.jsonl,.ndjson"><input type="file" hidden id="torrent" accept=".torrent">
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={plus:'M12 4v16M4 12h16',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2 M12 17h.01',bookmark:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z',search:'M17.5 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5',filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',x:'M6 6l12 12M6 18L18 6',copy:'M9 9h12v12H9zM15 5V3H3v12h2',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',link:'M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2',sheet:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6'};
+const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
+const sample=[[1,"Руководство по не знаю чему 123213","Тест А.Б. И еще автор 2","russian","fb2.zip",185432,"3feaca47d82f5900c53ab0082c778957",98581,4194304],[2,"test2. gg","(Рыбко) Иеромонах Сергий","russian","fb2.zip",323115,"c383cbeb9879388205dda1a6f6ccefcb",100853,4194304],[3,"Cat and Mouse","Grass Günter","english","fb2.zip",125646,"99c776253bc9499a09008c8095525859",95632,4194304],[4,"El gato y el ratón","Grass Günter","spanish","fb2.zip",129564,"10d315ea2b2af624be90d8c300ceed09",113016,4194304],[5,"Kot i mysz","Grass Günter","polish","fb2.zip",134231,"5f8ecda257c113884661a0b74e98685e",98573,4194304],[6,"El Fantasma de la Opera","Leroux Gastón","spanish","fb2.zip",252700,"cd6358e475c31fb594771e8f7a07ed12",110932,4194304],[7,"La sombra del templario","Masot Núria","spanish","fb2.zip",286327,"b564e57204cc9dd50786e93561d3794a",77208,4194304],[8,"La Nieve del Almirante","Mutis Álvaro","spanish","fb2.zip",96226,"625e5870aebd57096237f8ca192e0fee",71538,4194304],[9,"Un Bel Morir","Mutis Álvaro","spanish","fb2.zip",109224,"75fe7d1c054a189bfe1ebcd0b1dd0cb3",23411,4194304],[10,"Cinco relatos sobre la falta de sustancia","Pombo Álvaro","spanish","fb2.zip",71428,"7b2e66620a6f6b30cfb957073b5a7bf1",41750,4194304],[11,"Luzmila","Pombo Álvaro","spanish","fb2.zip",56496,"4d1f65f0b449d66ed898e31b1b5049cc",47888,8388608],[12,"Los estados carenciales","Vallvey Ángela","spanish","fb2.zip",241455,"227ea2530c092e39924ea28be649ad91",12569,4194304],[13,"Nacida en cautividad","Vallvey Ángela","spanish","fb2.zip",32208,"f15382d9137ba31e81ba2dd6494a3558",97511,4194304],[14,"Arráncame La Vida","Mastretta Ángeles","spanish","fb2.zip",260417,"4b5c0f2cc6a04e9e231c998321e2875a",25926,4194304],[15,"El Cielo De Los Leones","Mastretta Ángeles","spanish","fb2.zip",151626,"7aee8ea5c0c904a323d6667835cdf325",94605,4194304],[16,"Mal De Amores","Mastretta Ángeles","spanish","fb2.zip",254335,"e94343dd728c5eb8d416ccfc56246d3d",107979,4194304],[17,"Mistrz i Małgorzata","Bułhakow Michaił","polish","fb2.zip",324480,"7ef1ead15a91d895298a54e504e71955",94665,4194304],[18,"Czerwone dywany, Odmierzony krok","Ziemkiewicz Rafał A.","polish","fb2.zip",214118,"d00e54e221a54039447c0e5b1f09904e",40091,4194304],[19,"Michnikowszczyzna Zapis Choroby","Ziemkiewicz Rafał A.","polish","fb2.zip",281682,"1b7bf3e1784748eaef010bcde6162b73",82272,4194304],[20,"Pieprzony Los Kataryniarza","Ziemkiewicz Rafał A.","polish","fb2.zip",224836,"177d93b8a773882d047ef3e967f965dd",16598,4194304],[21,"Polactwo","Ziemkiewicz Rafał A.","polish","fb2.zip",321200,"cada6830f0bbfa3193bcc91e73caa78d",256,8388608],[22,"Wybrańcy bogów","Ziemkiewicz Rafał A.","polish","fb2.zip",250516,"8ebc6668e347443599add6b9f2290900",78572,4194304],[23,"Mercedes-Benz","Huelle Paweł","polish","fb2.zip",5065718,"f27ad589a94e626df7cfc2cb0e5e1fdb",37967,8388608],[24,"Weiser Dawidek","Huelle Paweł","polish","fb2.zip",181991,"43a44767affe0285541fb582fa1b181a",100046,4194304],[25,"Pianista","Szpilman Władysław","polish","fb2.zip",424399,"0eb98510429c74af1c0da7a9ea42095d",63884,4194304],[26,"Wiersze","Miłosz Czesław","polish","fb2.zip",24882,"5b3d9602ba0f4ffc00692b675d18d54c",88256,4194304],[27,"Księga Jesiennych Demonów","Grzędowicz Jarosław","polish","fb2.zip",310789,"83ceebb2388e57afe97b5a9a6a9498eb",33980,4194304],[28,"Popiół i kurz. Opowieść ze świata Pomiędzy","Grzędowicz Jarosław","polish","fb2.zip",228113,"43554fb2122f14d95fafb07e25016ff9",34387,4194304],[29,"Boso, Ale W Ostrogach","Grzesiuk Stanisław","polish","fb2.zip",229275,"6120e72a8d47afe21b15b344f5f8cafb",96906,4194304],[30,"Eden","Lem Stanisław","polish","fb2.zip",216461,"c6e7db3137e5f1326d74a91a0ce3ba62",57719,4194304],[31,"Głos Pana","Lem Stanisław","polish","fb2.zip",192531,"b3641dfce7a8789c5817706213c6a31b",53039,4194304],[32,"Pamiętnik znaleziony w wannie","Lem Stanisław","polish","fb2.zip",191344,"2975f53ced20f31e6f4ddf2071f1b3b3",12522,4194304],[33,"Solaris","Lem Stanisław","polish","fb2.zip",309935,"b27d1cf2a6c4e47e1623bdc0561b84dd",72931,4194304],[34,"Czas wodnika","Jabłoński Mirosław P.","polish","fb2.zip",184181,"a4a1daaee287a58b09e72360fc31f753",79185,4194304],[35,"Antologia","Szymborska Wisława","spanish","fb2.zip",62177,"2eac2d5164da06a17246858728e54512",48254,4194304],[36,"Poezje","Szymborska Wisława","polish","fb2.zip",105057,"6ce27e8defb82ed159c2d7f9c8b92cec",32247,4194304],[37,"Tango","Mrożek Sławomir","polish","fb2.zip",64261,"3ac8a5877e1f710efab95156ff557be8",111138,4194304],[38,"188 dni i nocy","Domagalik Małgorzata, Wiśniewski Janusz Leon","polish","fb2.zip",258765,"10144bde522af45b85c2ef24ba4fb14c",23311,4194304],[39,"Bóg Zapłacz!","Kowalewski Włodzimierz","polish","fb2.zip",223276,"3ce80a7c1303bb7208c8bbf7a127f591",62773,8388608],[40,"La Corde Au Cou","Gaboriau Émile","french","fb2.zip",384686,"4bc238384f51ac09d75f2fa939f7f5d7",42274,4194304],[41,"Le Crime D’orcival","Gaboriau Émile","french","fb2.zip",315945,"b816c82ec2d7460cf4a43dfaa39f7ddb",73906,4194304],[42,"Le Dossier 113","Gaboriau Émile","french","fb2.zip",338833,"d0a216d392027adaef3ed90895d9fa7b",69636,4194304],[43,"Le Petit Vieux Des Batignolles","Gaboriau Émile","french","fb2.zip",71756,"350bff2dfd7c44e7738af2773937e271",2389,4194304],[44,"L’Affaire Lerouge","Gaboriau Émile","french","fb2.zip",310842,"759083f317227f8cfcbc5c8854cd674e",109049,4194304],[45,"Monsieur Lecoq","Gaboriau Émile","french","fb2.zip",632905,"c09f759be2a8289a90e0a4bd240e0afd",23932,8388608],[46,"Les Heures Claires","Verhaeren Émile","french","fb2.zip",43862,"cb6a04c153421f3371b87155ce522565",54965,4194304],[47,"Au Bonheur Des Dames","Zola Émile","french","fb2.zip",381855,"4ce76ae7e2c3b512bfa48cda4d07c175",7363,4194304],[48,"Germinal","Zola Émile","french","fb2.zip",403623,"243997fc096c4d9cc0b7103d06e9a69a",46227,4194304],[49,"La nébuleuse du Crabe","Chevillard Éric","french","fb2.zip",89290,"6053ed3998e329572676b6cd9dcf751e",95831,4194304],[50,"Un fantôme","Chevillard Éric","french","fb2.zip",69718,"0b395b365f197bb6685041a77e0de748",112842,4194304],[51,"Ëèãà ïåðåïóãàííûõ ìóæ÷èí","Ñòàóò Ðåêñ","russian","fb2.zip",187747,"6c1f1337594c6b4e38b8d8382af0f817",89781,4194304],[52,"Idea De La Metafísica","Marías Julián","spanish","fb2.zip",46338,"1015233400c6c1c087bd144561f04f44",100374,4194304],[53,"El Cantor De Tango","Martínez Tomás Eloy","spanish","fb2.zip",202360,"eedaa6b2ac04ecd1cc4a5a283bd5673d",66850,4194304],[54,"El Vuelo De La Reina","Martínez Tomás Eloy","spanish","fb2.zip",211287,"7fb0f28de7f7043b043ce3d7f7d8ec98",106986,4194304],[55,"Santa Evita","Martínez Tomás Eloy","spanish","fb2.zip",374950,"f0f63048eacecfef5582b4c0b6a87095",85376,4194304],[56,"Promenades Et Intérieurs","Coppée François","french","fb2.zip",37621,"b81c32317f6b53628ff1ac27143cdac3",50725,4194304],[57,"Ballades en jargon","Villon François","french","fb2.zip",32434,"a402462a6f168ee0b15cc589ad9fd89e",16233,4194304],[58,"Le Grand Testament","Villon François","french","fb2.zip",39420,"8490476637ad68200628f34090dbb09f",83108,4194304],[59,"Le Lais","Villon François","french","fb2.zip",10448,"f63402fef71c12c22c0a031e6e039af3",65370,4194304],[60,"Poésies diverses","Villon François","french","fb2.zip",37569,"1a8affdcc8ee96cda7b0baebeafde390",72849,4194304],[61,"Réflexions Ou Sentences Et Maximes Morales","Rochefoucauld François de La","french","fb2.zip",212052,"ecef42ac5b439b83fd380615123be35c",80654,4194304],[62,"Les Mystères De Paris Tome I","Sue Eugène","french","fb2.zip",286044,"2e5153d7ec77b504e25aa85855c0a065",71456,4194304],[63,"Les Mystères De Paris Tome II","Sue Eugène","french","fb2.zip",286243,"e4201af9718c4d3049fe0f1328ffc86d",60663,4194304],[64,"Les Mystères De Paris Tome III","Sue Eugène","french","fb2.zip",283502,"5299df128ff9949b82c0e13b15e125cf",78291,4194304],[65,"Les Mystères De Paris Tome IV","Sue Eugène","french","fb2.zip",260900,"fda45c53aed8bcf3188a747671e8d6e9",94318,4194304],[66,"Les Mystères De Paris Tome V","Sue Eugène","french","fb2.zip",245147,"3de1ae0851ae002c448a4381f0e868be",36602,4194304],[67,"Suite Francesa","Némirovsky Irène","spanish","fb2.zip",362642,"46faa1d6c91143a2a67fcbed5bea5b60",55183,4194304],[68,"Les paroles de 92 chansons","Farmer Mylène","french","fb2.zip",43729,"bbe8fd5bf721de3d7ff1c70454fb072b",46216,4194304],[69,"David Golder","Nemirovsky Irène","spanish","fb2.zip",116768,"81eabff01ff3dc7d7a26aa62fd98f4a2",97885,4194304],[70,"El Baile","Nemirovsky Irène","spanish","fb2.zip",49791,"3dcaef560904e65b0ce0b201d767bc7f",29311,4194304],[71,"Dictionnaire Argot-Français","Hayard Napoléon","french","fb2.zip",25410,"bec0bdf0b232326e74f53dd63b6e8867",31807,4194304],[72,"Artorius","Vidal César","spanish","fb2.zip",243809,"382a8f37a34cbb4e1c8aedf0690fbb48",872,4194304],[73,"El último tren a Zurich","Vidal César","spanish","fb2.zip",100160,"15535fde0420e9a39ca999eb7af2aaac",115788,4194304],[74,"El Fuego Del Cielo","Vidal César","spanish","fb2.zip",205013,"8bdb161856ecdec703d1cf2b838364a2",91782,4194304],[75,"La noche de la tempestad","Vidal César","spanish","fb2.zip",132382,"dd72765625d8cb1ec39ecd026825764f",76709,4194304],[76,"Manon Lescaut","Prévost Abbé","french","fb2.zip",145604,"7376e0e7983080ede54f5e2e7eea1f6f",86371,4194304],[77,"El caldero de oro","Merino José María","spanish","fb2.zip",157076,"26ae3c7328ebcd0f81fe8345af626d64",90289,4194304],[78,"Las ratas","Bianco José","spanish","fb2.zip",65770,"614084cb037a86e7c34bb9c8b7d930bc",42577,4194304],[79,"La Caverna De Las Ideas","Somoza José Carlos","spanish","fb2.zip",307182,"c9bc3529b320fc4464b69d6e16855ec7",94452,4194304],[80,"Zigzag","Somoza José Carlos","spanish","fb2.zip",448485,"bb01711706160550fcec940ecdc5125e",87190,4194304],[81,"Isabelle","Gide André","french","fb2.zip",72878,"2f95a03eb912895d8a0891f69ae7ff1c",27250,4194304],[82,"La Porte Étroite","Gide André","french","fb2.zip",99730,"292dbd762caa10cb3aad6565dc147bcc",64034,4194304],[83,"La Symphonie Pastorale","Gide André","french","fb2.zip",74483,"574bb9e8767447df21b2fb1a750a364c",7629,4194304],[84,"Le Traité Du Narcisse","Gide André","french","fb2.zip",20111,"aecb1b234bbfa5bd6aee29f2312c23f1",86663,4194304],[85,"El Evangelio De Gurú Nanak","Guerra José Ignacio","spanish","fb2.zip",101946,"67fc742f0bcdd789c3c6dc2e51fe53a1",87728,4194304],[86,"Lejos De Aquel Instante","Abasolo José Javier","spanish","fb2.zip",250573,"6092c58d819ac2d0513b66130737ac9b",117360,4194304],[87,"La Condición Humana","Malraux André","spanish","fb2.zip",222226,"cd84f87440f0a60c52c8d86a4249b6d2",78976,4194304],[88,"Mi Ultimo Adios","Rizal José","spanish","fb2.zip",780399,"cb84e7704cad52f20868a46fc3f866c5",41204,8388608],[89,"El Método Silva De Control Mental","Silva José","spanish","fb2.zip",157469,"5acbb6a2eaadd269a8834fd60c86efc5",53675,4194304],[90,"Blindness","Saramago José","english","fb2.zip",259932,"92df92e7c82f83baf472841a252fde50",37181,4194304],[91,"Casi Un Objeto","Saramago José","spanish","fb2.zip",142838,"913b12b9463250b60c2525c795b9f733",94437,4194304],[92,"El Evangelio según Jesucristo","Saramago José","spanish","fb2.zip",308448,"f6c652b201c69008ee81ba0ccdadf57c",2540,4194304],[93,"El año de la muerte de Ricardo Reis","Saramago José","spanish","fb2.zip",326854,"f7b843e8b1cd8d8b67c65c9e12ef1b8d",36513,4194304],[94,"Ensayo Sobre La Ceguera","Saramago José","spanish","fb2.zip",227621,"ea3ca75509941c12ce638fce3f6d55f9",28647,4194304],[95,"La caverna","Saramago José","spanish","fb2.zip",249065,"f8fc776fd17fa00b22d6326f77bd6703",43727,4194304],[96,"Une Fille D’Ève","Balzac Honoré de","french","fb2.zip",202380,"cfa319f0d8c5037e1fe6446655059b6e",45218,4194304],[97,"EUGÉNIE GRANDET","Balzac Honoré de","french","fb2.zip",161915,"42d3e37f2f259bdf56deda8250d0e9e7",99359,4194304],[98,"Tratado De Culinaria Para Mujeres Tristes","Faciolince Héctor Abad","spanish","fb2.zip",55809,"9d5d569261f4e6716769588da0842e3d",7259,4194304],[99,"El Error De La Luna","Camín Héctor Aguilar","spanish","fb2.zip",150468,"f16c5db6ba301ed07da4bd86e3cc2b1a",7179,4194304],[100,"Historias Conversadas","Camín Héctor Aguilar","spanish","fb2.zip",146521,"d38d09949b42b58bf97783f847ddf23d",83400,4194304]];
+const labels={polish:'Polacco',spanish:'Spagnolo',english:'Inglese',french:'Francese',russian:'Russo',it:'Italiano',italian:'Italiano',en:'Inglese',fr:'Francese',es:'Spagnolo',de:'Tedesco',ru:'Russo',pl:'Polacco'};
+const torrentName='pilimi-zlib-0-119999.torrent',hash='d929fc6b92bd4e6e14257c2c97e1e2893d449df8';
+const items=sample.map(([id,title,author,language,ext,size,md5,index,traffic])=>({id,title,author,language,ext,size,md5,index,traffic,file:String(id),torrent:torrentName,hash,isbn:'',total:35715196491}));
+const sampleMatches=new Map(items.map(b=>[b.md5,{...b}]));
+const featured=[33,6,48,90,47,25,54,97,14,76,3,40,46,35,81,52,67,45];
+function rank(b){let i=featured.indexOf(b.id);return i<0?b.id<3?9999:100+b.id:i}
+items.sort((a,b)=>rank(a)-rank(b));
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[ł]/g,'l');
+const num=n=>n.toLocaleString('it-IT');
+const size=n=>n? n<1024?num(n)+' B':n<1048576?num(Math.round(n/1024))+' KiB':n<1073741824?num(+((n/1048576).toFixed(2)))+' MiB':num(+((n/1073741824).toFixed(2)))+' GiB':'—';
+const language=b=>Object.hasOwn(labels,b.language)?labels[b.language]:b.language||'—';
+const key=b=>b.md5||JSON.stringify([b.title,b.author,b.isbn]);
+const names={33:'Stanisław Lem',6:'Gastón Leroux',48:'Émile Zola',47:'Émile Zola',90:'José Saramago',25:'Władysław Szpilman',54:'Tomás Eloy Martínez',97:'Honoré de Balzac',14:'Ángeles Mastretta',76:'Abbé Prévost',3:'Günter Grass'};
+function author(b){return names[b.id]||b.author||'Autore sconosciuto'}
+let selected=items[0],page=0,onlyFav=false,filtered=[],saved=new Set(),tim,localIndex=null;
+const per=8;
+try{saved=new Set(JSON.parse(localStorage.getItem('ac-saved-1')||'[]'))}catch{}
+const palette=[['#073e43','#69c7ae','#f4bc54'],['#622334','#dc9275','#ffd791'],['#214471','#a0bfdd','#ffbf70'],['#523852','#cbaccd','#ffe4ad'],['#864524','#f2b06b','#fdd692'],['#344e36','#b3c690','#fee395']];
+function cover(b){
+let j=featured.indexOf(b.id);if(j<0)j=b.id;
+const [base,lines,sun]=palette[j%6];
+let art='';
+if(j%3===0){
+art='<circle cx="110" cy="163" r="47" fill="'+sun+'"/><circle cx="162" cy="102" r="6" fill="#f7edd3"/>';
+for(let i=0;i<19;i++)art+='<path d="M-5 '+(184+i*6)+' q45 '+(-29+i*1.4)+' 103 0t110 -6V300H-5Z" stroke="'+lines+'" stroke-width="1.7" fill="'+base+'"/>';
+}else if(j%3===1){
+for(let i=0;i<11;i++)art+='<path d="M'+(20+i*5)+' 300V194a'+(80-i*5)+' '+(80-i*5)+' 0 0 1 '+(160-i*10)+' 0V300" fill="none" stroke="'+lines+'" stroke-width="1.4"/>';
+art+='<path d="M73 199q12 -9 27 1 15 -10 27 -1 -5 36 -27 42 -22 -6 -27 -42" fill="'+sun+'"/><path d="M79 205q2 10 17 6-7-7-17-6m42 0q-2 10-17 6 7-7 17-6" fill="'+base+'"/>';
+}else{
+art='<circle cx="154" cy="146" r="24" fill="'+sun+'"/>';
+for(let k=0;k<4;k++)art+='<path d="M0 '+(169+32*k)+'l'+(50+k*16)+' -38 110 50 50 -20V300H0Z" transform="translate(0 '+(k*22)+')" fill="'+(k%2?base:lines)+'"/>';
+for(let x=10;x<200;x+=14)art+='<path d="M'+x+' 295l30 -70" stroke="'+sun+'" stroke-width="1.7"/>';
+}
+return '<span class="cover" aria-hidden="true" style="--base:'+base+'"><svg viewBox="0 0 200 290" preserveAspectRatio="none">'+art+'</svg><i>'+esc(author(b))+'</i><b style="font-size:'+(b.title.length<10?16:b.title.length<22?10:7)+'cqw">'+esc(b.title)+'</b></span>';
+}
+const mobile=()=>matchMedia('(max-width:800px)').matches;
+function modal(html,compact=false){
+ $('dialog').className=compact?'mobile':'';
+ $('inside').innerHTML=html;
+ if(!$('dialog').open)$('dialog').showModal();
+ $('dialog').scrollTop=0;
+}
+const close=()=>$('dialog').close();
+$('exit').onclick=close;
+$('dialog').onclick=e=>{if(e.target===$('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
+function toast(msg){clearTimeout(tim);$('toast').textContent=msg;$('toast').hidden=false;tim=setTimeout(()=>$('toast').hidden=true,4000)}
+function options(){
+ for(let [id,fn,title] of [['lang',language,'Tutte le lingue'],['ext',b=>b.ext.toUpperCase(),'Tutti i formati']]){
+ let values=[...new Set(items.map(fn))].filter(Boolean).sort();$(id).replaceChildren(new Option(title,''),...values.map(x=>new Option(x,x)));
+ }
+}
+function view(fav){
+ onlyFav=fav;$('all').classList.toggle('active',!fav);$('favs').classList.toggle('active',fav);
+ document.querySelector('h1').textContent=fav?'Preferiti':'Biblioteca digitale';reset();
+}
+function reset(){for(let id of ['lang','ext','query','sort'])$(id).value='';$('linked').checked=false;run()}
+function run(){
+ let q=norm($('query').value.trim()),isbn=/^[0-9 -]{9,}x?$/.test(q);
+ let words=q.split(/\s+/);
+ filtered=items.filter(b=>{
+ if(onlyFav&&!saved.has(key(b))||$('lang').value&&$('lang').value!==language(b)||$('ext').value&&$('ext').value!==b.ext.toUpperCase()||$('linked').checked&&!b.index)return false;
+ if(!q)return true;
+ if(isbn&&b.isbn.replace(/[ -]/g,'').toLowerCase().includes(q.replace(/[ -]/g,'')))return true;
+ let full=norm([b.title,b.author,author(b),b.md5,b.isbn].join(' '));return words.every(w=>full.includes(w))
+ });
+ let by=$('sort').value;
+ if(by)filtered.sort((a,b)=>by==='size'?a.size-b.size:(by==='author'?author(a):a.title).localeCompare(by==='author'?author(b):b.title,'it',{sensitivity:'base'}));
+ page=0;selected=filtered[0];render()
+}
+function favBtn(b,k){let active=saved.has(key(b));return '<button class="icon '+(active?'saved':'')+'" data-save="'+k+'" aria-label="'+(active?'Togli dai preferiti':'Aggiungi ai preferiti')+' · '+esc(b.title)+'" aria-pressed="'+active+'">'+icon('bookmark')+'</button>'}
+function line(k,v){return '<div class="line"><span>'+k+'</span><b>'+esc(v)+'</b></div>'}
+function details(b){
+ return '<div class="art">'+cover(b)+favBtn(b,-1)+'</div><div class="info"><h2>'+esc(b.title)+'</h2><p>'+esc(author(b))+'</p>'+line('Lingua',language(b))+line('Formato',b.ext.toUpperCase()||'—')+line('Dimensione',size(b.size))+'<div class="detailborder">'+line('Posizione nel torrent',b.index?'n. '+num(b.index):'Non associato')+line('Dati da ricevere',size(b.traffic))+'<div class="line"><span>MD5</span><div class="group"><code>'+esc(b.md5?b.md5.slice(0,7)+'…'+b.md5.slice(-6):'—')+'</code>'+(b.md5?'<button class="icon" data-act="md5" aria-label="Copia MD5">'+icon('copy')+'</button>':'')+'</div></div></div>'+(b.hash&&b.index?'<button class="solid" data-act="magnet">'+icon('link')+'Collegamento magnet</button>':'<button class="solid" data-act="load">Associa un torrent</button>')+'<button class="more" data-act="info">'+icon('sheet')+'Scheda completa</button></div>'
+}
+function render(){
+ let start=page*per,n=filtered.length,total=onlyFav?items.filter(b=>saved.has(key(b))).length:items.length;
+ $('count').textContent=num(total)+(total===1?' scheda':' schede');
+ $('results').textContent=num(n)+(n===1?' risultato':' risultati');
+ $('toggle').classList.toggle('active',!!($('lang').value||$('ext').value||$('linked').checked));
+ $('rows').innerHTML=filtered.slice(start,start+per).map((b,i)=>'<div class="row '+(b===selected?'current':'')+'"><button class="item" data-open="'+(start+i)+'" aria-pressed="'+(b===selected)+'">'+cover(b)+'<span class="text"><strong>'+esc(b.title)+'</strong><small>'+esc(author(b))+'</small></span><span class="properties"><span>'+esc(language(b))+'</span><span class="tag">'+esc(b.ext||'—')+'</span></span></button>'+favBtn(b,start+i)+'</div>').join('')||'<div class="empty"><h2>'+(onlyFav&&!total?'Nessun preferito':'Nessun risultato')+'</h2><p>'+(onlyFav&&!total?'Usa il segnalibro accanto a un titolo per salvarlo.':'Controlla il titolo o prova a modificare i filtri.')+'</p><button class="outline" data-act="reset">Mostra il catalogo</button></div>';
+ $('pages').hidden=!n;$('pages').innerHTML='<span>'+num(start+1)+'–'+num(Math.min(n,start+per))+' di '+num(n)+'</span><div class="group"><button class="icon" aria-label="Pagina precedente" data-page="-1" '+(!page?'disabled':'')+'>'+icon('left')+'</button>Pagina '+(page+1)+' di '+Math.ceil(n/per)+'<button class="icon" aria-label="Pagina successiva" data-page="1" '+(start+per>=n?'disabled':'')+'>'+icon('right')+'</button></div>';
+ $('side').hidden=!selected;$('side').innerHTML=selected?details(selected):'';
+ $('source').textContent='Campione di 100 schede'+(items.length>100?' · '+num(items.length-100)+' importate':'')+' · Dati elaborati nel browser'
+}
+function showDetail(){modal('<div class="panel">'+details(selected)+'</div>',true)}
+function info(b){
+ modal('<h2>Scheda completa</h2><p><strong>'+esc(b.title)+'</strong><br>'+esc(author(b))+'</p>'+line('Lingua',language(b))+line('Formato',b.ext.toUpperCase())+line('ISBN',b.isbn||'Non indicato')+line('Dimensione',num(b.size)+' byte')+line('MD5',b.md5||'—')+line('Torrent',b.torrent||'—')+line('Nome file',b.file||'—')+line('Posizione',b.index?num(b.index):'—')+line('Dimensione raccolta',size(b.total))+line('Trasferimento stimato',size(b.traffic))+'<p class="small">La stima comprende i blocchi interi, anche quando contengono parti di altri file. La disponibilità in rete è da verificare.</p><button class="solid wide" data-act="export">Esporta scheda JSON</button>')
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);close();toast('Copiato negli appunti')}catch{modal('<h2>Copia il testo</h2><p><code>'+esc(text)+'</code></p>')}
+}
+function mag(b){return 'magnet:?xt=urn:btih:'+b.hash+'&so='+(b.index-1)}
+function magnet(b){
+ modal('<h2>Collegamento magnet</h2><p>'+esc(b.title)+'</p>'+line('File selezionato',b.file)+line('Posizione',num(b.index))+line('Dimensione',size(b.size))+'<p><b>Controlla la selezione nel client prima di avviare il trasferimento.</b> Se il client ignora il parametro <code>so</code>, potrebbe scaricare l’intera raccolta ('+size(b.total)+').</p><p class="small">Il client BitTorrent può rendere visibile il tuo indirizzo IP e condividere i dati ricevuti. Usa il link solo per contenuti che sei autorizzato a trasferire.</p><button class="solid wide" data-act="copyMag">'+icon('copy')+'Copia magnet per il client</button>')
+}
+function exportBook(b){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({title:b.title,author:author(b),language:b.language,extension:b.ext,filesize:b.size,md5:b.md5,isbn:b.isbn,torrent_path:b.torrent,file:b.file,index:b.index,traffic:b.traffic},null,2)],{type:'application/json'}));a.download='scheda-'+(b.md5||b.id)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el)return;let d=el.dataset;
+ if(d.page){page+=Number(d.page);selected=filtered[page*per];render();$('results').scrollIntoView({block:'start'})}
+ if(d.open){selected=filtered[+d.open];render();if(mobile())showDetail();else $('rows').querySelector('.current .item')?.focus({preventScroll:true})}
+ if(d.save){
+ let book=d.save==='-1'?selected:filtered[+d.save],k=key(book);if(saved.has(k))saved.delete(k);else saved.add(k);
+ try{localStorage.setItem('ac-saved-1',JSON.stringify([...saved]))}catch{toast('Preferiti disponibili solo per questa sessione')}
+ if(onlyFav){close();run()}else{render();if($('dialog').open)showDetail()}
+ }
+ switch(d.act){
+ case 'reset':view(false);break;
+ case 'info':info(selected);break;
+ case 'export':exportBook(selected);break;
+ case 'load':$('torrent').click();break;
+ case 'data':$('data').click();break;
+ case 'magnet':magnet(selected);break;
+ case 'md5':copy(selected.md5);break;
+ case 'copyMag':copy(mag(selected));break;
+ }
+});
+$('all').onclick=()=>view(false);$('favs').onclick=()=>view(true);
+$('query').oninput=run;for(let id of ['lang','ext','linked','sort'])$(id).onchange=run;
+$('toggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('toggle').setAttribute('aria-expanded',!$('filters').hidden)};
+$('clear').onclick=()=>{$('lang').value=$('ext').value='';$('linked').checked=false;run()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('dialog').open&&document.activeElement!==$('query')){e.preventDefault();$('query').focus()}});
+$('help').onclick=$('about').onclick=()=>modal('<h2>Come funziona</h2><p>Il catalogo contiene 100 schede di esempio, comprese due di prova. Puoi cercare parole in qualsiasi ordine, anche senza accenti. I segnalibri restano in questo browser. Le copertine sono illustrazioni grafiche generate dal programma.</p><p>Con <b>Importa</b> aggiungi metadati e associa un file .torrent v1. Le importazioni restano nella pagina fino a quando la ricarichi. I file e le ricerche restano nel browser.</p><p>Il magnet indica il file al tuo client BitTorrent. La pagina non si collega ai peer e non ne controlla la disponibilità.</p><p class="small">Progetto indipendente. <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer" target="_blank" rel="noopener noreferrer">Indice bibliografico</a> · <a href="https://www.bittorrent.org/beps/bep_0053.html" target="_blank" rel="noopener noreferrer">Selezione BEP 53</a></p>');
+$('import').onclick=()=>modal('<h2>Importa nel catalogo</h2><p>Per prima cosa aggiungi le schede. Puoi poi associare i file di un torrent usando l’MD5.</p><button class="wide solid" data-act="data">Scegli un catalogo</button><p class="small">CSV, TSV, JSON o JSONL fino a 20 MiB. Campi riconosciuti: title, author, isbn, md5, language, extension, filesize e torrent_path.</p><button class="wide outline" data-act="load">Scegli un file .torrent</button><p class="small">Torrent v1 fino a 32 MiB. L’elaborazione avviene sul dispositivo. Ricaricando la pagina torni al campione iniziale.</p>');
+function csv(s,delim){
+ const rows=[];let line=[],word='',quote=false;
+ for(let i=0;i<=s.length;i++){
+ let ch=s[i]??'\n';
+ if(ch==='"'){if(quote&&s[i+1]==='"'){word+='"';i++}else quote=!quote}
+ else if(!quote&&(ch===delim||ch==='\n'||ch==='\r')){
+ line.push(word.trim());word='';if(ch!==delim){if(line.some(Boolean))rows.push(line);line=[]}
+ }else word+=ch
+ }
+ if(quote||rows.length<2)throw Error('Controlla le virgolette e l’intestazione del CSV.');
+ const keys=rows.shift().map(x=>x.toLowerCase());return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]])))
+}
+function normalize(r,id){
+ let src=r?._source||r||{},d={...src,...src.file_unified_data};
+ let get=(...ks)=>String(ks.map(k=>d[k]).find(x=>x!=null&&x!=='')??'').trim();
+ let b={id,title:get('title','title_best','titolo'),author:get('author','author_best','authors','autore'),language:get('language','lingua','language_code').toLowerCase(),size:Number(get('filesize','size','filesize_best').replace(/,/g,''))||0,ext:get('extension','ext','extension_best','formato').toLowerCase().replace(/^\./,''),isbn:get('isbn','isbn13','isbns'),torrent:get('torrent_path','torrent_paths','pilimi_torrent')||String(src.additional?.torrent_paths||''),md5:(get('md5','hash','id')||String(r?._id||'')).toLowerCase().replace(/^md5:/,'')};
+ if(!/^[a-f0-9]{32}$/.test(b.md5))b.md5='';
+ if(!b.title&&!b.md5&&!b.isbn)return null;
+ if(!b.title)b.title='Senza titolo';
+ return b
+}
+function matchBook(b,map){
+ let m=map?.get(b.md5);if(!m||b.size&&m.size!==b.size)return false;
+ for(let k of ['file','index','traffic','hash','torrent','total','size'])b[k]=m[k];return true;
+}
+async function readTorrent(buffer,name){
+ const bytes=new Uint8Array(buffer),td=new TextDecoder();let pos=0,begin,end;
+ function read(depth=0){
+ if(pos>=bytes.length||depth>32)throw Error('Metadati non validi');
+ let c=bytes[pos++];
+ if(c===100||c===108){
+ let obj=c===100?Object.create(null):[];
+ while(bytes[pos]!==101){
+ if(c===108)obj.push(read(depth+1));else{
+ let k=read(depth+1);if(typeof k!=='string'||k in obj)throw Error('Chiave non valida');
+ let p=pos;obj[k]=read(depth+1);if(depth===0&&k==='info'){begin=p;end=pos}
+ }}
+ pos++;return obj;
+ }
+ let int=c===105; if(!int)pos--;
+ let start=pos;while(pos<bytes.length&&pos-start<17&&bytes[pos]!== (int?101:58))pos++;
+ if(bytes[pos]!== (int?101:58))throw Error('Torrent non valido');
+ let raw=td.decode(bytes.subarray(start,pos++)),n=Number(raw);if(!/^-?\d+$/.test(raw)||!Number.isSafeInteger(n))throw Error('Valore non valido');
+ if(int)return n;
+ if(n<0||pos+n>bytes.length)throw Error('Dati mancanti');
+ pos+=n;return td.decode(bytes.subarray(pos-n,pos))
+ }
+ let info=read().info;
+ if(!info||pos!==bytes.length||info.private||typeof info.pieces!=='string'||!Number.isSafeInteger(info['piece length'])||info['piece length']<1)throw Error('Seleziona un torrent pubblico in formato v1.');
+ let hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',bytes.slice(begin,end))),n=>n.toString(16).padStart(2,'0')).join('');
+ let files=info.files||[info],unit=info['piece length'],idx=new Map(),offset=0,total=files.reduce((s,f)=>s+f.length,0);
+ if(!Number.isSafeInteger(total))throw Error('Dimensione totale non valida');
+ files.forEach((f,i)=>{
+ let size=f.length;if(!Number.isSafeInteger(size)||size<0)throw Error('Dimensione errata');
+ let file=f.path?f.path.join('/'):info.name;
+ let md5=(f.md5sum||file.split('/').pop().split('.')[0]).toLowerCase();
+ if(size&&/^[0-9a-f]{32}$/.test(md5)){
+ let traffic=Math.min(Math.ceil((offset+size)/unit)*unit,total)-Math.floor(offset/unit)*unit;
+ idx.set(md5,idx.has(md5)?null:{file,size,traffic,total,index:i+1,torrent:name,hash})
+ }
+ offset+=size
+ });
+ return idx;
+}
+for(let id of ['data','torrent'])$(id).onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ close();toast('Lettura in corso…');
+ try{
+ if(file.size>(id==='data'?20:32)*1048576)throw Error('File troppo grande per la versione web.');
+ if(id==='torrent'){
+ let map=await readTorrent(await file.arrayBuffer(),file.name);
+ let n=0;for(let b of items)if(matchBook(b,map))n++;localIndex=map;render();toast('Schede associate al torrent: '+num(n));return
+ }
+ let s=(await file.text()).trim().replace(/^\uFEFF/,'');
+ let list;if(/\.csv$|\.tsv$/i.test(file.name))list=csv(s,/\.tsv$/i.test(file.name)?'\t':s.split('\n')[0].includes(';')?';':',');
+ else{try{list=JSON.parse(s);if(!Array.isArray(list))list=[list]}catch{list=s.split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x))}}
+ let keys=new Set(items.map(key)),batch=[];
+ for(let r of list){
+ let b=normalize(r,1000+items.length+batch.length);if(!b||keys.has(key(b)))continue;
+ if(!matchBook(b,localIndex))matchBook(b,sampleMatches);
+ keys.add(key(b));batch.push(b)
+ }
+ if(!batch.length)throw Error('Nessuna nuova scheda. Controlla i campi e gli eventuali duplicati.');
+ for(let b of batch)items.push(b);
+ options();view(false);page=Math.floor((items.length-batch.length)/per);selected=batch[0];render();toast('Nuove schede: '+num(batch.length))
+ }catch(err){modal('<h2>Importazione interrotta</h2><p>'+esc(err.message)+'</p>')}
+};
+options();run();
+</script></html>
