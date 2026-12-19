@@ -358,7 +358,7 @@ function torrentActions(container,b){
  const button=node('button','Associa .torrent');
  button.className='outline';
  button.onclick=()=>{
-  modal('<h2>Associa un torrent</h2><p>'+esc(b.title)+'</p><p>Questa scheda contiene il nome della raccolta, senza un indirizzo di download. Se possiedi il file indicato, selezionalo dal dispositivo.</p><p><code>'+esc(name)+'</code></p><p class="small">La verifica di MD5 e dimensione avviene nel browser. Se il file corrisponde, comparirà il collegamento magnet per il singolo libro.</p><button class="solid wide" data-act="load">Scegli il file .torrent</button>');
+  modal('<h2>Associa un torrent</h2><p>'+esc(b.title)+'</p><p>Questa scheda contiene il nome della raccolta, senza un indirizzo di download. Se possiedi il file indicato, selezionalo dal dispositivo (torrent v1 fino a 32 MiB).</p><p><code>'+esc(name)+'</code></p><p class="small">La verifica di MD5 e dimensione avviene nel browser. Se il file corrisponde, comparirà il collegamento magnet per il singolo libro.</p><button class="solid wide" data-act="load">Scegli il file .torrent</button>');
  };
  container.append(button,node('small',name));
  return false;
@@ -388,12 +388,12 @@ findDownload.onclick=async()=>{
  downloadArea.hidden=false;downloadArea.append(feedback);findDownload.disabled=true;
  const timer=setTimeout(()=>request.abort(),12000);
  try{
-  const params=new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',generator:'search',gsrsearch:q,gsrnamespace:0,gsrwhat:'title',gsrlimit:25,prop:'pageprops',ppprop:'disambiguation',redirects:1});
+  const params=new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',generator:'search',gsrsearch:'intitle:"'+q.replace(/["\\]/g,' ')+'"',gsrnamespace:0,gsrlimit:25,prop:'pageprops',ppprop:'disambiguation',redirects:1});
   const response=await fetch(host+'/w/api.php?'+params,{signal:request.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!response.ok)throw Error();
+  if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
   if(request!==wsRequest)return;
-  if(data.error||(!data.query&&!data.batchcomplete))throw Error();
+  if(data.error||(!data.query&&!data.batchcomplete))throw Error(data.error?.code||'Risposta non valida');
   const pages=(data.query?.pages||[]).filter(p=>p.ns===0&&p.title&&!p.missing&&!p.title.includes('/')&&p.pageprops?.disambiguation===undefined)
     .sort((a,b)=>Number(normal(b.title)===normal(q))-Number(normal(a.title)===normal(q))||a.index-b.index).slice(0,6);
   feedback.textContent=pages.length?'Wikisource · Controlla il titolo e l’edizione prima di scaricare.':'Nessun titolo trovato su Wikisource. Prova con meno parole o cambia lingua.';
@@ -406,8 +406,8 @@ findDownload.onclick=async()=>{
    }
    downloadArea.append(row);
   }
- }catch{
-  if(wsRequest===request)feedback.textContent='Wikisource non risponde. Riprova tra poco.';
+ }catch(err){
+  if(wsRequest===request)feedback.textContent='Ricerca Wikisource non disponibile ('+(request.signal.aborted?'tempo scaduto':err.message)+'). Prova dal sito.';
  }finally{
   clearTimeout(timer);
   if(wsRequest===request){findDownload.disabled=false;downloadArea.append(link('Apri la ricerca su Wikisource',host+'/wiki/Special:Search?'+new URLSearchParams({search:q})))}
