@@ -42,7 +42,7 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(2.15rem,4.3vw,3.4rem)/1.08 var(--serif)
 <section class="online" aria-labelledby="online-heading">
 <h1 id="online-heading">Cerca nella biblioteca</h1>
 <div class="sources" role="group" aria-label="Fonte della ricerca"><button id="aa-choice" aria-pressed="true">Anna’s Archive</button><button id="ol-choice" aria-pressed="false">Open Library</button></div>
-<p id="aa-intro" class="intro">Indice parziale di Anna’s Archive su <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index" target="_blank" rel="noopener noreferrer">Hugging Face</a> · 11,8 milioni di schede di Z-Library. La ricerca consulta questa copia dei metadati. Il sito originale è offline.</p>
+<p id="aa-intro" class="intro">Indice parziale di Anna’s Archive su <a href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index" target="_blank" rel="noopener noreferrer">Hugging Face</a> · 11,8 milioni di schede di Z-Library. Gli esempi e i risultati già trovati in questa sessione compaiono subito. La ricerca online prosegue in parallelo.</p>
 <p id="ol-intro" class="intro" hidden>Cerca opere, edizioni, autori e ISBN su Open Library. Le schede segnalano anche le possibilità di lettura e prestito.</p>
 <form id="ol-form"><input id="ol-query" type="search" required maxlength="250" placeholder="Titolo, autore o ISBN" aria-label="Titolo, autore o ISBN"><select hidden id="ol-language" aria-label="Lingua"><option value="">Tutte le lingue</option><option value="ita">Italiano</option><option value="eng">Inglese</option><option value="spa">Spagnolo</option><option value="fre">Francese</option><option value="ger">Tedesco</option></select><button class="solid" type="submit">Cerca</button></form>
 <div class="links" id="ol-links" hidden><a id="aa-direct" href="https://huggingface.co/datasets/P1ayer-1/annas-archive-index/viewer/default/train" target="_blank" rel="noopener noreferrer">Consulta l’indice</a><a hidden id="ol-direct" target="_blank" rel="noopener noreferrer">Open Library</a><a id="ol-google" target="_blank" rel="noopener noreferrer">Google Libri</a><a id="ol-worldcat" target="_blank" rel="noopener noreferrer">WorldCat</a></div>
@@ -337,49 +337,122 @@ function showEntry(b){
  card.append(type,info);results.append(card);
 }
 const normal=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-function rankEntry(b,query){
- const title=normal(b.title),author=normal(b.author),text=title+' '+author;
- return title===query?4:title.includes(query)?3:author.includes(query)?2:query.split(' ').every(w=>text.includes(w))?1:0;
+// A small offline selection from the same dataset, including the example in the search form.
+// Preserve source identifiers to merge these records with live hits.
+const initialRows=[
+ {zlibrary_id:4253618,title:'Il deserto dei tartari',author:'Dino Buzzati',language:'italian',extension:'docx'},
+ {zlibrary_id:4306357,title:'Il Deserto Dei Tartari',author:'Buzzati, Dino',language:'italian',extension:'txt'},
+ {zlibrary_id:11270173,title:'Il Deserto dei tartari',author:'Dino Buzzati',year:'2013',language:'italian',extension:'epub'},
+ {zlibrary_id:5476228,title:'Il deserto dei tartari',author:'Dino Buzzati [Buzzati, Dino]',year:'2012',language:'italian',extension:'epub'}
+];
+if(typeof sample!=='undefined')for(const [zlibrary_id,title,author,language,extension,filesize] of sample.slice(2))
+ initialRows.push({zlibrary_id,title,author,language,extension,filesize});
+const cacheKey='annacatalog.metadata.v2';
+const cache=new Map();
+try{
+ const list=JSON.parse(sessionStorage.getItem(cacheKey)||'[]');
+ for(const row of list)if(row?.zlibrary_id)cache.set(String(row.zlibrary_id),row);
+}catch{}
+function remember(rows){
+ for(const b of rows){
+  if(!b.zlibrary_id)continue;
+  const id=String(b.zlibrary_id);
+  cache.delete(id);cache.set(id,b);
+ }
+ while(cache.size>400)cache.delete(cache.keys().next().value);
+ try{sessionStorage.setItem(cacheKey,JSON.stringify([...cache.values()]))}catch{}
+}
+function fields(b){
+ const out={};
+ for(const k of ['title','author','publisher','language','year','pages','extension','filesize','zlibrary_id']){
+  if(typeof b[k]==='string'||typeof b[k]==='number')out[k]=String(b[k]).slice(0,700);
+ }
+ return out;
+}
+const common=new Set('il la lo l gli i le un una uno di del dell della dei delle degli dello da dal dalla e ed a al alla nel nella per con the a an of and in de el los las y les des du et'.split(' '));
+function keywords(term){
+ const words=term.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+ const useful=words.filter(w=>!common.has(w));
+ return [...new Set(useful.length?useful:words)].join(' ')||term;
+}
+function relevance(row,full,parts){
+ const title=normal(row.title),author=normal(row.author),text=title+' '+author;
+ if(!full)return 0;
+ if(title===full||author===full)return 5;
+ if(title.includes(full)||author.includes(full))return 4;
+ const words=new Set(text.split(' '));
+ if(!parts.every(p=>words.has(p)||(p.length>=4&&text.includes(p))))return 0;
+ return parts.every(p=>title.includes(p))?3:2;
 }
 function exactFilter(term){
- const title=term.toLocaleLowerCase('it').replace(/^./u,c=>c.toUpperCase());
- const cases=new Set([term,title,term.toLowerCase(),term.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase()),title.replace(/\p{L}+$/u,w=>w[0].toUpperCase()+w.slice(1))]);
- return [...cases].flatMap(t=>['title','author'].map(key=>'"'+key+'"=\''+t.replaceAll("'","''")+"'")).join(' OR ');
+ const lower=term.toLowerCase(),cap=t=>t.replace(/^./u,c=>c.toUpperCase());
+ const caps=lower.replace(/\p{L}+/gu,cap);
+ const forms=new Set([term,cap(lower),caps,cap(lower).replace(/\p{L}+$/u,cap),cap(lower.replace(/\p{L}+/gu,w=>common.has(w)?w:cap(w)))]);
+ return [...forms].flatMap(t=>['title','author'].map(k=>'"'+k+'"=\''+t.replaceAll("'","''")+"'")).join(' OR ');
+}
+const batch=40;
+async function getRows(mode,term,n,signal){
+ const p=new URLSearchParams({dataset,config:'default',split:'train',offset:String((n-1)*batch),length:String(batch)});
+ if(mode==='search')p.set('query',keywords(term));else p.set('where',exactFilter(term));
+ const r=await fetch('https://datasets-server.huggingface.co/'+mode+'?'+p,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const d=await r.json();
+ if(!Array.isArray(d.rows))throw Error('Formato imprevisto');
+ return {rows:d.rows.filter(x=>x?.row).map(x=>fields(x.row)),more:n*batch<Number(d.num_rows_total),partial:d.partial};
 }
 async function archive(n,signal,own){
- const term=current.query, offset=(n-1)*limit;
- async function request(mode){
-   const p=new URLSearchParams({dataset,config:'default',split:'train',offset:String(offset),length:String(limit)});
-   if(mode==='search')p.set('query',term);else p.set('where',exactFilter(term));
-   const r=await fetch('https://datasets-server.huggingface.co/'+mode+'?'+p,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const data=await r.json();
-   if(!Array.isArray(data.rows))throw Error('Formato imprevisto');
-   return data;
+ const term=current.query,full=normal(term),parts=normal(keywords(term)).split(' ');
+ const records=new Map(),live=new Set();
+ const modes=n===1&&term.length<90&&term.includes(' ')?['search','filter']:['search'];
+ let pending=modes.length,hadError=false,partial=false,more=false,online=false;
+ const add=(rows,remote)=>{
+   for(const b of rows){
+    const rank=relevance(b,full,parts);
+    if(!rank)continue;
+    const id=String(b.zlibrary_id||[b.title,b.author,b.extension].join('|'));
+    if(remote)live.add(id);
+    records.set(id,{b,rank});
+   }
+ };
+ if(n===1){add(initialRows,false);add(cache.values(),false)}
+ function renderMatches(){
+   if(own!==generation)return;
+   const ordered=[...records.values()].sort((a,b)=>b.rank-a.rank);
+   const count=ordered.length,stored=count-live.size;
+   results.replaceChildren();
+   for(const {b} of ordered)showEntry(b);
+   const details=[];
+   if(live.size)details.push(live.size+' online');
+   if(stored)details.push(stored===1?'1 scheda locale':stored+' schede locali');
+   if(pending)details.push('Ricerca online in corso…');
+   else if(signal.aborted)details.push('Tempo di attesa scaduto. Riprova per altre schede.');
+   else if(!online)details.push('Indice online non raggiungibile. Riprova tra poco.');
+   else {
+    if(!count)details.push('Nessuna corrispondenza in questo gruppo. Prova con il cognome o con meno parole.');
+    if(hadError||partial)details.push('Ricerca parziale');
+   }
+   status.textContent='Anna’s Archive · '+details.join(' · ');
+   paging.hidden=n===1&&!more;
+   el('ol-prev').disabled=n===1;el('ol-next').disabled=!more;
+   el('ol-page').textContent='Gruppo '+n;
  }
- let data;
- try{data=await request(current.mode)}
- catch(err){
-   if(signal.aborted||own!==generation||current.mode==='filter'||term.length>100)throw err;
-   status.textContent='Ricerca per parole non disponibile. Verifico titolo o autore esatto…';
-   current.mode='filter';data=await request('filter');
- }
- if(own!==generation)return;
- const key=normal(term);
- const rows=data.rows.map(x=>x.row).filter(Boolean).sort((a,b)=>rankEntry(b,key)-rankEntry(a,key));
- const total=Number(data.num_rows_total??offset+rows.length);
- const note=(current.mode==='filter'?' · Solo corrispondenze esatte':'')+(data.partial?' · Risposta parziale':'');
- status.textContent='Indice di Anna’s Archive · '+(rows.length?total.toLocaleString('it')+' schede'+(current.mode==='search'?' · Ricerca anche nelle descrizioni':''):'Nessuna scheda trovata in questa raccolta')+note;
- rows.forEach(showEntry);
- if(!rows.length)status.append(' Prova con il cognome o passa a Open Library.');
- paging.hidden=!(n>1||total>limit);
- el('ol-prev').disabled=n===1;el('ol-next').disabled=offset+rows.length>=total||!rows.length;
- el('ol-page').textContent='Pagina '+n;
+ renderMatches();
+ await Promise.all(modes.map(async mode=>{
+  try{
+   const data=await getRows(mode,term,n,signal);
+   if(own!==generation||signal.aborted)return;
+   online=true;partial||=data.partial;
+   if(mode==='search')more=data.more;
+   add(data.rows,true);
+   remember(data.rows.filter(b=>relevance(b,full,parts)));
+  }catch{hadError=true}
+  finally{pending--;renderMatches()}
+ }));
 }
 function submitQuery(){
- const query=input.value.trim();
+ const query=input.value.trim().replace(/\s+/g,' ');
  if(!query)return;
- current={query,language:lang.value,source,mode:'search'};
+ current={query,language:lang.value,source};
  load(1);
 }
 function change(name){
